@@ -167,8 +167,11 @@ export function makeVoice() {
     return vs.find((v) => pref.some((p) => v.name.includes(p)) && /es-ES/i.test(v.lang))
       || vs.find((v) => /es-ES/i.test(v.lang)) || vs[0] || null;
   };
+  // claude.use('tts') can resolve some seconds after the page opens: until then say() waits
+  // for it, so the first words are not read by the browser's voice instead of Claude's.
+  let ttsReady = null;
   try {
-    window.claude?.use?.('tts').then((t) => {
+    ttsReady = window.claude?.use?.('tts').then((t) => {
       tts = t;
       t?.onState(({ state, reason }) => {
         ttsState = state;
@@ -176,7 +179,7 @@ export function makeVoice() {
         onChange();
       });
       onChange();
-    }).catch(() => {});
+    }).catch(() => {}) || null;
   } catch { /* fuera de claude.ai */ }
   return {
     get available() { return !blocked && !!(tts || synth); },
@@ -185,6 +188,10 @@ export function makeVoice() {
     // Resolves true when the text was spoken to the end, false if it was cut off.
     async say(text) {
       const gen = ++sayGen;
+      if (!tts && ttsReady) {
+        await Promise.race([ttsReady, new Promise((r) => setTimeout(r, 8000))]);
+        if (gen !== sayGen) return false;
+      }
       if (tts) {
         ttsState = 'starting';
         try { await tts.speak(text, { language: 'es-ES', voice: 'airy', rate: 0.85 }); return gen === sayGen; }
