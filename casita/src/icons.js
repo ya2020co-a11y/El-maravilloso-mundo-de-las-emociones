@@ -1,6 +1,6 @@
 // Small ink-and-wash icons for the corner navigation and panels.
 const INK = '#6a2d16';
-const ICON_FILL = { book: '#e6b85c', brush: '#a07bc4', curtain: '#cf5a45', note: '#5f9ea0', cloud: '#9cc3dd' };
+const ICON_FILL = { book: '#e6b85c', brush: '#a07bc4', curtain: '#cf5a45', note: '#5f9ea0', turtle: '#9aa45a', cloud: '#9cc3dd' };
 function drawIcon(ctx, kind, x, y, s) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
@@ -45,6 +45,22 @@ function drawIcon(ctx, kind, x, y, s) {
     ctx.beginPath(); ctx.moveTo(62, 50); ctx.lineTo(80, 74); ctx.lineTo(48, 56); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#6a2d16';
     for (const dx of [-48, -24, 0]) { ctx.beginPath(); ctx.arc(dx, -14, 6, 0, Math.PI * 2); ctx.fill(); }
+  } else if (kind === 'turtle') {
+    // little turtle walking to the right (calm, slow)
+    const skin = '#a9c46a';
+    ctx.beginPath(); ctx.ellipse(-50, 30, 13, 22, 0.15, 0, 6.28); fill(skin);   // back leg
+    ctx.beginPath(); ctx.ellipse(38, 32, 13, 22, -0.15, 0, 6.28); fill(skin);   // front leg
+    ctx.beginPath(); ctx.moveTo(-74, 8); ctx.quadraticCurveTo(-96, 14, -92, 24); ctx.quadraticCurveTo(-82, 20, -70, 18); fill(skin); // tail
+    ctx.beginPath(); ctx.moveTo(44, 0); ctx.quadraticCurveTo(58, -28, 74, -30); ctx.quadraticCurveTo(98, -32, 98, -8);
+    ctx.quadraticCurveTo(98, 12, 76, 12); ctx.quadraticCurveTo(62, 14, 50, 18); ctx.closePath(); fill(skin); // neck + head
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(84, -14, 4.5, 0, 6.28); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-82, 16); ctx.quadraticCurveTo(-76, -56, -8, -58); ctx.quadraticCurveTo(54, -58, 60, 16); ctx.closePath(); fill(ICON_FILL.turtle); // shell
+    ctx.beginPath(); ctx.moveTo(-88, 16); ctx.lineTo(66, 16); ctx.quadraticCurveTo(70, 28, 58, 28); ctx.lineTo(-80, 28); ctx.quadraticCurveTo(-92, 28, -88, 16); ctx.closePath(); fill('#c9c27a'); // shell rim
+    ctx.lineWidth = 3.5; ctx.beginPath();
+    ctx.moveTo(-30, -24); ctx.lineTo(16, -24); ctx.lineTo(28, -2); ctx.lineTo(16, 16); ctx.moveTo(28, -2); ctx.lineTo(50, 2);
+    ctx.moveTo(-30, -24); ctx.lineTo(-44, -2); ctx.lineTo(-30, 16); ctx.moveTo(-44, -2); ctx.lineTo(-74, 4);
+    ctx.moveTo(-30, -24); ctx.lineTo(-24, -54); ctx.moveTo(16, -24); ctx.lineTo(14, -56);
+    ctx.stroke();
   } else if (kind === 'cloud') {
     ctx.beginPath();
     ctx.moveTo(-70, 30); ctx.bezierCurveTo(-96, 30, -96, -6, -66, -6); ctx.bezierCurveTo(-64, -40, -20, -50, -6, -24);

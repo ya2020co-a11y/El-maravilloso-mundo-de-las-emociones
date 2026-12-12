@@ -135,7 +135,7 @@ export function mountUI(root, corners) {
       if (c.action) act.textContent = c.action.label;
       panel.querySelector('img').src = icons[c.id];
       panel.querySelector('h2').textContent = c.name;
-      panel.querySelector('p').textContent = c.blurb;
+      { const p = panel.querySelector('p'); p.textContent = c.blurb || ''; p.hidden = !c.blurb; }
       panel.classList.add('open');
       (c.action ? panel.querySelector('[data-action]') : panel.querySelector('[data-close]')).focus({ preventScroll: true });
     },

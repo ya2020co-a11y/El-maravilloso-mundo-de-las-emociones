@@ -55,13 +55,9 @@
   start();
 })();
 
-// Bocadillo de bienvenida: desaparece al pulsar «¡Vale!».
+// Bocadillo de bienvenida: al pulsar «¡Vale!» se entra directamente en el foro.
 (() => {
   const b = document.getElementById('bocadillo');
   if (!b) return;
-  b.querySelector('.bocadillo-ok').addEventListener('click', () => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { b.hidden = true; return; }
-    b.classList.add('cerrando');
-    b.addEventListener('animationend', () => { b.hidden = true; }, { once: true });
-  });
+  b.querySelector('.bocadillo-ok').addEventListener('click', () => { location.href = 'foro.html'; });
 })();

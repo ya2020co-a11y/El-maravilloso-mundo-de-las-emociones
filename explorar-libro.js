@@ -20,7 +20,7 @@
   // Precarga
   const precarga = CAPITULOS.map(c => { const im = new Image(); im.decoding = 'async'; im.src = c.img; return im; });
 
-  // Sonido de página (volumen 0,35; una sola reproducción a la vez; solo tras un gesto del usuario).
+  // Sonido de página (volumen 0,7; una sola reproducción a la vez; solo tras un gesto del usuario).
   const sonido = {
     audio: null, ok: true,
     play() {
@@ -28,7 +28,7 @@
       try {
         if (!this.audio) {
           this.audio = new Audio('assets/explorar/libro/page-turn.mp3');
-          this.audio.volume = 0.35;
+          this.audio.volume = 0.7;
           this.audio.addEventListener('error', () => { this.ok = false; });
         }
         this.audio.pause(); this.audio.currentTime = 0;

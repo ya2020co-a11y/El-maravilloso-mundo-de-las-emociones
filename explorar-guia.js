@@ -30,6 +30,35 @@
   };
   alegriaHit.addEventListener('click', () => { if (bubble.hidden || !bubble.classList.contains('is-visible')) openBubble(); });
 
+  // Notas de piano (Web Audio, sin archivos): do, re, mi, fa, sol en el orden de las etiquetas.
+  // Suenan al aparecer cada etiqueta y cada vez que se pulsa ese monstruo.
+  const NOTA = {sorpresa: 261.63, calma: 293.66, tristeza: 329.63, miedo: 349.23, enfado: 392.0};
+  let ac = null;
+  const audio = () => {
+    if (!ac) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ac = new AC(); }
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  };
+  function piano(k) {
+    const f = NOTA[k], c = f && audio(); if (!c) return;
+    const t = c.currentTime + 0.01;
+    const out = c.createGain(); out.gain.value = 0.32;
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(f * 9, t); lp.frequency.exponentialRampToValueAtTime(f * 3, t + 0.8);
+    lp.connect(out); out.connect(c.destination);
+    [[1, 1, 1.6], [2, .45, 1.0], [3, .22, .7], [4, .12, .5], [5, .06, .35]].forEach(([n, a, d]) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.value = f * n * (1 + .0004 * n * n);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + .006);
+      g.gain.exponentialRampToValueAtTime(a * .35, t + .12); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g); g.connect(lp); o.start(t); o.stop(t + d + .05);
+    });
+  }
+  ORDER.forEach(k => {
+    const hit = garden.querySelector(`.monster[data-emotion="${k}"] .monster-hit`);
+    if (hit) hit.addEventListener('click', () => piano(k));
+  });
+
   // Halos dorados con estrellas: una vuelta cada vez que se pulsa «¡Vamos a explorar!».
   const box = k => {
     const hit = garden.querySelector(`.monster[data-emotion="${k}"] .monster-hit`);
@@ -54,11 +83,12 @@
     });
   }
   go.addEventListener('click', () => {
+    audio(); // se prepara el audio con el gesto del usuario
     closeBubble();
     if (scroller && document.querySelector('.explorar.is-pan')) {
       scroller.scrollTo({left: (scroller.scrollWidth - scroller.clientWidth) * 0.42, behavior: 'smooth'});
     }
-    ORDER.forEach((k, i) => timers.push(setTimeout(() => { light(k); showLabel(k); }, 450 + i * STEP)));
+    ORDER.forEach((k, i) => timers.push(setTimeout(() => { light(k); showLabel(k); piano(k); }, 450 + i * STEP)));
   });
 
   // Etiquetas: aparecen (papel y texto a la vez) cuando su monstruo se ilumina y se quedan
