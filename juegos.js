@@ -110,7 +110,7 @@
     if (!buf) await load();
     if (!buf) { playingUntil = 0; return; }
     const now = ctx.currentTime, g = ctx.createGain(), src = ctx.createBufferSource();
-    g.gain.setValueAtTime(1, now); g.gain.setValueAtTime(1, now + 4.4); g.gain.linearRampToValueAtTime(.0001, now + 5);
+    g.gain.setValueAtTime(.5, now); g.gain.setValueAtTime(.5, now + 4.4); g.gain.linearRampToValueAtTime(.0001, now + 5);
     src.buffer = buf; src.connect(g).connect(ctx.destination); src.start(now); src.stop(now + 5);
     playingUntil = now + 5;
   };
