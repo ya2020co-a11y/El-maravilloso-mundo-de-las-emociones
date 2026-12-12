@@ -1,0 +1,137 @@
+/* Foro «Entre familias». Mismo lenguaje que el resto del sitio: papel crema, recortes rasgados,
+   cera rosa, fuente Andika, verde de la hierba y los tonos de los bocadillos del tablón del Foro. */
+@font-face{font-family:Andika;src:url(assets/juegos/Andika-Regular.ttf);font-display:swap}
+@font-face{font-family:Andika;src:url(assets/juegos/Andika-Bold.ttf);font-weight:700;font-display:swap}
+
+:root{
+  --ink:#2f2622;
+  --ink-soft:#6b5a50;
+  --paper:#fef1d6;
+  --card:#fffaf0;
+  --pink:#e8457f;
+  --pink-soft:#f6b8c4;
+  --grass:#b9d86a;
+  --c-dudas:#9cc4ee;
+  --c-experiencias:#f6d76a;
+  --c-reflexiones:#bcdc7c;
+  --c-recursos:#f5b3c3;
+  --font:Andika,"Comic Sans MS",cursive;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{
+  color:var(--ink);font:17px/1.55 var(--font);
+  background:#fdf0da url(assets/paper.webp) repeat;background-size:180px auto
+}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #65428b;outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+
+.foro{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow-x:clip}
+.deco{position:absolute;pointer-events:none;user-select:none}
+.deco-top{left:0;top:0;width:min(400px,42vw);height:auto;opacity:.95}
+.deco-leaf{right:0;top:420px;width:58px;height:auto}
+
+/* Navegación de papel (la misma de Juegos) */
+.header{position:relative;z-index:3;margin:0 auto;width:min(782px,96vw);aspect-ratio:782/84;--u:calc(min(782px,96vw) / 782)}
+.nav-paper{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.menu-button{display:none}
+.navigation{position:relative;display:flex;align-items:flex-start;height:100%;padding:calc(10 * var(--u)) 0 0 calc(53 * var(--u));gap:calc(16 * var(--u))}
+.nav-item{display:flex;align-items:flex-start;gap:calc(3 * var(--u));white-space:nowrap;font-size:calc(21.3 * var(--u));line-height:1;color:var(--ink)}
+.nav-item img{height:calc(40 * var(--u));width:auto;display:block}
+.nav-item span{position:relative;padding-top:calc(10 * var(--u))}
+.nav-item.selected span:after{content:'';position:absolute;left:4%;right:4%;bottom:calc(-11 * var(--u));height:calc(4 * var(--u));border-radius:99px;background:var(--pink)}
+.nav-item:hover span{color:#000}
+
+/* Cabecera del foro */
+.hero{position:relative;z-index:1;width:min(1180px,100% - 32px);margin:18px auto 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.back{display:inline-flex;gap:6px;font-size:16px;color:var(--ink-soft);padding:6px 0}
+.back:hover{color:var(--ink)}
+h1{position:relative;margin:4px 0 10px;font-size:clamp(40px,6vw,64px);line-height:1.05;font-weight:700;letter-spacing:.005em}
+.title-word{position:relative;display:inline-block;padding-bottom:.18em}
+.title-word:after{content:'';position:absolute;left:-2%;right:-4%;bottom:-.06em;height:.36em;background:url(assets/underline.webp) center/100% 100% no-repeat}
+.title-rays{position:absolute;width:.62em;height:auto;margin:-.42em 0 0 .08em;transform:rotate(8deg)}
+.lead{margin:0 0 10px;font-size:clamp(18px,1.8vw,21px);max-width:34em}
+.hint{margin:0;color:var(--ink-soft);font-size:16px}
+.hero-picture{position:relative;margin:0;padding:12px 12px 14px;background:var(--card);transform:rotate(1.3deg);border-radius:6px 10px 8px 12px;
+  box-shadow:0 2px 0 rgba(120,90,60,.12),0 14px 26px -10px rgba(90,60,30,.35)}
+.hero-picture:before,.hero-picture:after{content:'';position:absolute;width:96px;height:26px;background:rgba(246,184,196,.75);top:-11px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.hero-picture:before{left:18px;transform:rotate(-8deg)}
+.hero-picture:after{right:22px;transform:rotate(7deg);background:rgba(249,211,93,.7)}
+.hero-art{display:block;width:100%;height:auto;border-radius:3px}
+.hero-monster{position:absolute;right:-26px;bottom:-34px;width:clamp(64px,9vw,104px);height:auto;transform:rotate(-1.3deg);animation:saludo 3.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes saludo{0%,100%{rotate:0deg}40%{rotate:-4deg;translate:0 -3px}60%{rotate:3deg}}
+
+/* Tarjetas de papel con cinta */
+.paper-card{position:relative;background:var(--card);padding:20px 20px 22px;border-radius:14px 18px 12px 20px / 16px 12px 18px 14px;
+  box-shadow:0 2px 0 rgba(120,90,60,.1),0 10px 22px -12px rgba(90,60,30,.4)}
+.paper-card:before{content:'';position:absolute;left:50%;top:-10px;width:84px;height:22px;translate:-50% 0;rotate:-2deg;background:rgba(185,216,106,.7)}
+.paper-card h2{margin:0 0 10px;font-size:20px;line-height:1.2}
+input{width:100%;border:2px dashed rgba(47,38,34,.28);background:#fffdf7;border-radius:12px 14px 10px 13px;padding:10px 12px;font-size:16px;line-height:1.4}
+input:focus{outline:none;border-style:solid;border-color:#d98ca0;box-shadow:0 0 0 3px rgba(246,184,196,.45)}
+/* Botones de papel rosa */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 22px;font-weight:700;font-size:17px;color:var(--ink);
+  background:#f4a5b9;border-radius:16px 22px 14px 20px / 18px 14px 20px 16px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),0 3px 0 #d7849a,0 8px 14px -8px rgba(150,60,80,.5);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px);background:#f2a0b5}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),0 1px 0 #d7849a}
+.btn-small{min-height:44px;padding:6px 14px;font-size:16px}
+
+.badge-sample{display:inline-block;padding:1px 9px;border-radius:8px 10px 7px 9px;background:#fff;border:2px dashed #e08aa3;color:#a8395f;font-size:13px;font-weight:700;line-height:1.5;rotate:-2deg}
+
+.post-tags{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.cat{display:inline-block;padding:2px 10px;border-radius:9px 12px 8px 11px;background:var(--c);font-size:14px;font-weight:700}
+.footer{position:relative;margin-top:auto;height:100px;
+  background:url(assets/bottom-border.webp) top center/auto 100px repeat-x}
+
+/* Entrada al foro (Discourse) */
+.btn-big{margin:10px 0 6px;min-height:52px;padding:10px 28px;font-size:20px}
+.content{position:relative;z-index:1;width:min(1180px,100% - 32px);margin:34px auto 40px;flex:1}
+.section-title{margin:0 0 16px;font-size:26px;line-height:1.2}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:26px}
+.cat-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:150px;background:var(--card);padding:22px 20px 16px 22px;
+  border-radius:16px 20px 14px 22px / 18px 14px 20px 16px;border-left:10px solid var(--c);box-shadow:0 2px 0 rgba(120,90,60,.1),0 12px 24px -14px rgba(90,60,30,.45);transition:transform .2s}
+.cat-card:nth-child(odd){rotate:-.5deg}
+.cat-card:nth-child(even){rotate:.5deg}
+.cat-card:hover{transform:translateY(-3px)}
+.cat-card:before{content:'';position:absolute;top:-9px;right:28px;width:70px;height:20px;rotate:4deg;background:color-mix(in srgb,var(--c) 70%,transparent)}
+.cat-card:after{content:'';position:absolute;top:-6px;left:26px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,var(--c) 22%);box-shadow:0 2px 2px rgba(0,0,0,.2)}
+.cat-card h3{margin:0;font-size:clamp(21px,2vw,24px);line-height:1.2}
+.cat-card h3 a:hover,.example h2 a:hover{text-decoration:underline;text-decoration-color:var(--pink-soft);text-decoration-thickness:4px;text-underline-offset:3px}
+.cat-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.cat-go,.cat-new{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 10px;margin-left:-10px;border-radius:12px;font-size:16px;color:#7b3552}
+.cat-new{margin-left:0;background:color-mix(in srgb,var(--c) 45%,transparent)}
+.cat-go:hover,.cat-new:hover{background:rgba(246,184,196,.35)}
+.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:26px;margin-top:34px;align-items:start}
+.example{border-left:10px solid var(--c)}
+.example:before{background:rgba(246,184,196,.8)}
+.example h2{margin:6px 0 4px;font-size:clamp(20px,2.2vw,24px);line-height:1.25}
+.search-form{display:flex;gap:8px}
+.search-form input{flex:1}
+
+@media (prefers-reduced-motion:reduce){.hero-monster{animation:none}.btn,.cat-card{transition:none}}
+
+/* Tableta */
+@media (max-width:900px){
+  .row{grid-template-columns:minmax(0,1fr)}
+  .deco-leaf{display:none}
+}
+/* Móvil: título, dibujo y foro en una columna; la navegación pasa a un botón «Menú». */
+@media (max-width:720px){
+  .header{width:100%;aspect-ratio:auto;min-height:56px;display:flex;flex-direction:column;align-items:flex-end;padding:8px 14px 0}
+  .nav-paper{height:64px;left:auto;right:0;width:100%;object-fit:cover;object-position:right top}
+  .menu-button{display:flex;gap:6px;align-items:center;background:#f8b4c1;padding:8px 14px;border-radius:8px;font-size:18px;position:relative;font-weight:700}
+  .navigation{display:none;flex-direction:column;align-items:stretch;height:auto;padding:10px 8px;gap:2px;margin-top:10px;background:var(--paper);border-radius:14px;box-shadow:0 6px 16px rgba(80,60,30,.22);min-width:200px}
+  .navigation.open{display:flex}
+  .nav-item{font-size:18px;gap:8px;align-items:center;padding:6px 8px}
+  .nav-item img{height:28px}
+  .nav-item span{padding-top:0}
+  .nav-item.selected span:after{bottom:-5px;height:3px}
+  .hero{grid-template-columns:minmax(0,1fr);margin-top:8px}
+  .hero-picture{margin:6px 8px 0}
+  .hero-monster{right:-6px;bottom:-24px}
+  .deco-top{width:46vw}
+  .cat-card:nth-child(n){rotate:0deg}
+}

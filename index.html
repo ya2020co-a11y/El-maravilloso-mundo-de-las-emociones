@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="La casita de las emociones. El maravilloso mundo de las emociones.">
+ <title>El maravilloso mundo de las emociones</title>
+ <meta name="claude:search" content="Portada de un sitio infantil sobre las emociones en estilo de papel recortado y cera de colores, con un monstruo de colores, seis tarjetas de emociones y la navegación a Explorar, Juegos, Familias y Recursos. Es la primera página del sitio.">
+ <link rel="preload" href="assets/ComicNeue-Regular.ttf" as="font" type="font/ttf" crossorigin>
+ <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+ <div class="storybook">
+  <svg class="fx-defs" width="0" height="0" aria-hidden="true" focusable="false">
+   <defs>
+    <filter id="fx-crayon" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feComposite in="d" in2="n" operator="arithmetic" k1="0" k2="1" k3="-0.18" k4="0.06"/></filter>
+    <symbol id="fx-heart" viewBox="0 0 24 22"><path d="M12 20.5C7.6 17.4 2 13.6 2 8.1 2 4.9 4.4 2.5 7.3 2.5c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8 2.9 0 5.3 2.4 5.3 5.6 0 5.5-5.6 9.3-10 12.4z" fill="#f597b4" stroke="#df6d93" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 7.5c.6-1.6 1.8-2.4 3-2.4" fill="none" stroke="#fde3ea" stroke-width="1.2" stroke-linecap="round"/></symbol>
+    <symbol id="fx-ray" viewBox="0 0 6 24"><path d="M3 2.5 3.3 21.5" stroke="#f1c232" stroke-width="3.6" stroke-linecap="round"/></symbol>
+    <symbol id="fx-drop" viewBox="0 0 16 22"><path d="M8 1.5C6 6 2.5 9.6 2.5 13.6a5.5 5.5 0 0 0 11 0C13.5 9.6 10 6 8 1.5z" fill="#a9d1f1" stroke="#6fa8d8" stroke-width="1.2"/></symbol>
+    <symbol id="fx-bolt" viewBox="0 0 18 28"><path d="M11.5 1.5 4 14h6l-4 12.5L15 11H9.2z" fill="none" stroke="#e2463e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="fx-shiver" viewBox="0 0 12 28"><path d="M6 2c3 2.5-3 4.5 0 7s-3 4.5 0 7-3 4.5 0 7 0 3 0 3" fill="none" stroke="#a58bd2" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="fx-leaf" viewBox="0 0 26 18"><path d="M2 15C5 4 15 1 24 2c-1 9-9 15-22 13z" fill="#a7cf83" stroke="#78a85a" stroke-width="1.2" stroke-linejoin="round"/><path d="M4 14C10 10 15 7 20 4.5" fill="none" stroke="#78a85a" stroke-width="1"/></symbol>
+   </defs>
+  </svg>
+  <img class="top-decoration" src="assets/top-left.webp" alt="" width="710" height="280">
+  <img class="edge-leaf" src="assets/edge-leaf.webp" alt="" width="105" height="280">
+  <header class="header">
+   <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menú <span aria-hidden="true">☰</span></button>
+   <nav class="navigation paper" id="navigation" aria-label="Navegación principal">
+    <button type="button" class="nav-item selected" aria-current="page"><img src="assets/home.webp" alt="" width="68" height="76"><span>Inicio</span></button>
+    <a class="nav-item" href="explorar.html"><img src="assets/book.webp" alt="" width="68" height="58"><span>Explorar</span></a>
+    <a class="nav-item" href="juegos.html"><img src="assets/games.webp" alt="" width="68" height="57"><span>Juegos</span></a>
+    <a class="nav-item" href="familias.html"><img src="assets/families.webp" alt="" width="68" height="60"><span>Familias</span></a>
+    <a class="nav-item" href="recursos.html"><img src="assets/book.webp" alt="" width="68" height="58"><span>Recursos</span></a>
+   </nav>
+  </header>
+  <main>
+   <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+     <img class="heart" src="assets/heart.webp" alt="" width="135" height="130">
+     <h1 id="hero-title"><span>El maravilloso</span><span>mundo de las</span><span>emociones</span></h1>
+     <img class="title-rays" src="assets/title-rays.webp" alt="" width="90" height="123">
+     <img class="underline" src="assets/underline.webp" alt="" width="510" height="65">
+     <button class="explore" type="button" onclick="location.href='explorar.html'">Explorar <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="hero-art">
+     <img class="hero-art-img" src="assets/hero-art-fondo.webp" alt="Monstruo multicolor abrazando un corazón rosa entre flores de papel." width="1260" height="640" fetchpriority="high">
+     <span class="monster-body" aria-hidden="true" style="--bx:7.86%;--by:7.97%;--bw:43.17%;--bh:83.91%"><img src="assets/monsters/hero.webp" alt="" width="544" height="537" fetchpriority="high"></span>
+     <span class="fx-layer fx-hero" aria-hidden="true"></span>
+     <button type="button" class="monster-zone" data-monster="hero" aria-label="Saludar al monstruo de colores" style="--x:8.3%;--y:8.6%;--w:42.5%;--h:83.6%"></button>
+    </div>
+    <img class="left-flowers" src="assets/left-flowers.webp" alt="" width="422" height="430">
+   </section>
+   <section class="emotions" aria-label="Las emociones">
+    <img class="small-flowers" src="assets/small-flowers.webp" alt="" width="185" height="199">
+    <div class="emotion-grid">
+     <button type="button" class="emotion" data-emotion="alegria"><img src="assets/alegria-fondo.webp" alt="" width="303" height="345"><span class="monster-body" aria-hidden="true" style="--bx:3.63%;--by:15.94%;--bw:96.37%;--bh:51.30%"><img src="assets/monsters/alegria.webp" alt="" width="292" height="177"></span><span class="fx-layer" aria-hidden="true"></span><span class="monster-zone" data-monster="alegria" aria-hidden="true" style="--x:5%;--y:13%;--w:90.7%;--h:53.7%"></span><span>Alegría</span></button>
+     <button type="button" class="emotion" data-emotion="tristeza"><img src="assets/tristeza-fondo.webp" alt="" width="297" height="345"><span class="monster-body" aria-hidden="true" style="--bx:13.13%;--by:19.71%;--bw:64.31%;--bh:46.38%"><img src="assets/monsters/tristeza.webp" alt="" width="191" height="160"></span><span class="fx-layer" aria-hidden="true"></span><span class="monster-zone" data-monster="tristeza" aria-hidden="true" style="--x:18.5%;--y:20.3%;--w:57.9%;--h:44.9%"></span><span>Tristeza</span></button>
+     <button type="button" class="emotion" data-emotion="rabia"><img src="assets/rabia-fondo.webp" alt="" width="298" height="345"><span class="monster-body" aria-hidden="true" style="--bx:13.76%;--by:7.83%;--bw:75.17%;--bh:59.42%"><img src="assets/monsters/rabia.webp" alt="" width="224" height="205"></span><span class="fx-layer" aria-hidden="true"></span><span class="monster-zone" data-monster="rabia" aria-hidden="true" style="--x:15.1%;--y:20.3%;--w:53.7%;--h:46.4%"></span><span>Rabia</span></button>
+     <button type="button" class="emotion" data-emotion="miedo"><img src="assets/miedo-fondo.webp" alt="" width="304" height="345"><span class="monster-body" aria-hidden="true" style="--bx:19.74%;--by:15.94%;--bw:53.29%;--bh:51.01%"><img src="assets/monsters/miedo.webp" alt="" width="162" height="176"></span><span class="fx-layer" aria-hidden="true"></span><span class="monster-zone" data-monster="miedo" aria-hidden="true" style="--x:20.4%;--y:20.3%;--w:46%;--h:46.4%"></span><span>Miedo</span></button>
+     <button type="button" class="emotion" data-emotion="calma"><img src="assets/calma-fondo.webp" alt="" width="310" height="345"><span class="monster-body" aria-hidden="true" style="--bx:19.68%;--by:14.20%;--bw:64.19%;--bh:53.62%"><img src="assets/monsters/calma.webp" alt="" width="199" height="185"></span><span class="fx-layer" aria-hidden="true"></span><span class="monster-zone" data-monster="calma" aria-hidden="true" style="--x:25.2%;--y:14.5%;--w:58%;--h:52.7%"></span><span>Calma</span></button>
+     <button type="button" class="emotion" data-emotion="amor"><img src="assets/amor-fondo.webp" alt="" width="300" height="345"><span class="monster-body" aria-hidden="true" style="--bx:12.67%;--by:17.10%;--bw:65.33%;--bh:50.14%"><img src="assets/monsters/amor.webp" alt="" width="196" height="173"></span><span class="fx-layer" aria-hidden="true"></span><span class="monster-zone" data-monster="amor" aria-hidden="true" style="--x:16%;--y:18.8%;--w:60%;--h:48.4%"></span><span>Amor</span></button>
+    </div>
+   </section>
+   <p class="tagline">Un espacio para que las familias y los niños de 3 a 6 años exploren juntos el mundo de las emociones.</p>
+   <button type="button" class="sound-toggle" aria-pressed="false"><span class="sound-icon" aria-hidden="true">♪</span><span class="sound-text">Activar sonido</span></button>
+  </main>
+  <div class="bottom-decoration" aria-hidden="true"></div>
+ </div>
+ <script src="menu.js"></script>
+ <script src="monsters.js"></script>
+</body>
+</html>

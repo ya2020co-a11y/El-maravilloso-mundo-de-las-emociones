@@ -1,0 +1,875 @@
+{
+  "idioma": "es",
+  "fecha_consulta": "2026-12-10",
+  "categorias": [
+    "Conocer las emociones",
+    "Comprender las emociones",
+    "Expresar las emociones",
+    "Regular las emociones",
+    "Desarrollar la empatía"
+  ],
+  "books": [
+    {
+      "id": "01",
+      "titulo": "El monstruo de colores",
+      "autoria": "Anna Llenas",
+      "editorial": "Editorial Flamboyant",
+      "edad_recomendada": {
+        "min": 3,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Alegría",
+        "Tristeza",
+        "Enfado",
+        "Miedo",
+        "Calma"
+      ],
+      "temas": [],
+      "objetivo_principal": "Conocer las emociones",
+      "objetivos": [
+        "Conocer las emociones",
+        "Comprender las emociones",
+        "Expresar las emociones"
+      ],
+      "descripcion": "Ayuda a identificar las distintas emociones y a ponerles nombre.",
+      "portada": {
+        "ruta": "portadas/01-el-monstruo-de-colores.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://editorialflamboyant.com/collections/el-monstruo-de-colores/products/el-monstruo-de-colores",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "El monstruo de colores.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://editorialflamboyant.com/collections/el-monstruo-de-colores/products/el-monstruo-de-colores",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    },
+    {
+      "id": "02",
+      "titulo": "Así es mi corazón",
+      "autoria": "Jo Witek",
+      "editorial": "Editorial Bruño",
+      "edad_recomendada": {
+        "min": 3,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Alegría",
+        "Tristeza",
+        "Miedo",
+        "Enfado",
+        "Calma"
+      ],
+      "temas": [],
+      "objetivo_principal": "Conocer las emociones",
+      "objetivos": [
+        "Conocer las emociones",
+        "Comprender las emociones",
+        "Expresar las emociones"
+      ],
+      "descripcion": "Invita a descubrir las emociones y reconocer cómo las sentimos por dentro.",
+      "portada": {
+        "ruta": "portadas/02-asi-es-mi-corazon.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://books.google.com/books/about/As%C3%AD_es_mi_coraz%C3%B3n.html?id=EgkMogEACAAJ",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "Así es mi corazón.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://books.google.com/books/about/As%C3%AD_es_mi_coraz%C3%B3n.html?id=EgkMogEACAAJ",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    },
+    {
+      "id": "03",
+      "titulo": "Cuando estoy contento",
+      "autoria": "Tracey Moroney",
+      "editorial": "Ediciones SM",
+      "edad_recomendada": {
+        "min": 3,
+        "max": 5,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Alegría"
+      ],
+      "temas": [],
+      "objetivo_principal": "Conocer las emociones",
+      "objetivos": [
+        "Conocer las emociones",
+        "Comprender las emociones"
+      ],
+      "descripcion": "Ayuda a reconocer la alegría en situaciones de la vida cotidiana.",
+      "portada": {
+        "ruta": "portadas/03-cuando-estoy-contento.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://www.sandiego.gov/sites/default/files/legacy/public-library/pdf/newjuv0509.pdf",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "Cuando estoy contento.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://www.sandiego.gov/sites/default/files/legacy/public-library/pdf/newjuv0509.pdf",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": "Autoría verificada en catálogo bibliotecario; editorial SM contrastada en catálogo de colección: https://www.fundaciomaresme.cat/wp-content/uploads/2016/12/Contes-per-Atenci%C3%B3-Preco%C3%A7-2.1-Abril-de-2016_baixa.pdf"
+    },
+    {
+      "id": "04",
+      "titulo": "Cuando estoy triste",
+      "autoria": "Tracey Moroney",
+      "editorial": "Ediciones SM",
+      "edad_recomendada": {
+        "min": 3,
+        "max": 5,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Tristeza"
+      ],
+      "temas": [],
+      "objetivo_principal": "Conocer las emociones",
+      "objetivos": [
+        "Conocer las emociones",
+        "Comprender las emociones",
+        "Expresar las emociones"
+      ],
+      "descripcion": "Ayuda a reconocer la tristeza y a buscar apoyo cuando lo necesitamos.",
+      "portada": {
+        "ruta": "portadas/04-cuando-estoy-triste.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://www.sandiego.gov/sites/default/files/legacy/public-library/pdf/newjuv0509.pdf",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "Cuando estoy triste.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://www.sandiego.gov/sites/default/files/legacy/public-library/pdf/newjuv0509.pdf",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": "Autoría verificada en catálogo bibliotecario; editorial SM contrastada en catálogo de colección: https://www.fundaciomaresme.cat/wp-content/uploads/2016/12/Contes-per-Atenci%C3%B3-Preco%C3%A7-2.1-Abril-de-2016_baixa.pdf"
+    },
+    {
+      "id": "05",
+      "titulo": "El emocionómetro del inspector Drilo",
+      "autoria": "Susanna Isern",
+      "editorial": "NubeOCHO",
+      "edad_recomendada": {
+        "min": 5,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Alegría",
+        "Tristeza",
+        "Miedo",
+        "Enfado",
+        "Asco",
+        "Sorpresa",
+        "Celos",
+        "Envidia",
+        "Vergüenza",
+        "Amor"
+      ],
+      "temas": [],
+      "objetivo_principal": "Comprender las emociones",
+      "objetivos": [
+        "Conocer las emociones",
+        "Comprender las emociones",
+        "Expresar las emociones",
+        "Regular las emociones"
+      ],
+      "descripcion": "Invita a descubrir qué sentimos, por qué y con qué intensidad.",
+      "portada": {
+        "ruta": "portadas/05-el-emocionometro-del-inspector-drilo.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://oceano.mx/obras/el-emocionometro-del-inspector-drilo-susanna-isern-monica-carretero-25395.aspx",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "El emocionómetro del inspector Drilo.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://oceano.mx/obras/el-emocionometro-del-inspector-drilo-susanna-isern-monica-carretero-25395.aspx",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    },
+    {
+      "id": "06",
+      "titulo": "Cuando tengo miedo",
+      "autoria": "Tracey Moroney",
+      "editorial": "Ediciones SM",
+      "edad_recomendada": {
+        "min": 3,
+        "max": 5,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Miedo"
+      ],
+      "temas": [],
+      "objetivo_principal": "Comprender las emociones",
+      "objetivos": [
+        "Conocer las emociones",
+        "Comprender las emociones",
+        "Expresar las emociones"
+      ],
+      "descripcion": "Ayuda a comprender el miedo y reconocer las situaciones que lo provocan.",
+      "portada": {
+        "ruta": "portadas/06-cuando-tengo-miedo.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://latam.casadellibro.com/libro-cuando-tengo-miedo/9788467516814/1145515",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "Cuando tengo miedo.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://latam.casadellibro.com/libro-cuando-tengo-miedo/9788467516814/1145515",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    },
+    {
+      "id": "07",
+      "titulo": "Los tentáculos de Blef: Sorpresa",
+      "autoria": "Eva Clemente",
+      "editorial": "Ediciones Emonautas",
+      "edad_recomendada": {
+        "min": 4,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Sorpresa"
+      ],
+      "temas": [
+        "Curiosidad"
+      ],
+      "objetivo_principal": "Comprender las emociones",
+      "objetivos": [
+        "Conocer las emociones",
+        "Comprender las emociones"
+      ],
+      "descripcion": "Explora la sorpresa ante situaciones nuevas y fomenta la curiosidad.",
+      "portada": {
+        "ruta": "portadas/07-los-tentaculos-de-blef-sorpresa.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://www.mieres.es/evento/tardes-con-leo-los-tentaculos-de-blef-sorpresa/",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "Los tentáculos de Blef Sorpresa.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://www.mieres.es/evento/tardes-con-leo-los-tentaculos-de-blef-sorpresa/",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    },
+    {
+      "id": "08",
+      "titulo": "El hilo invisible",
+      "autoria": "Míriam Tirado",
+      "editorial": "B de Blok",
+      "edad_recomendada": {
+        "min": 4,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Tristeza",
+        "Miedo",
+        "Amor"
+      ],
+      "temas": [
+        "Vínculos afectivos",
+        "Separación"
+      ],
+      "objetivo_principal": "Comprender las emociones",
+      "objetivos": [
+        "Comprender las emociones",
+        "Expresar las emociones"
+      ],
+      "descripcion": "Ayuda a comprender las emociones relacionadas con la separación y los vínculos afectivos.",
+      "portada": {
+        "ruta": "portadas/08-el-hilo-invisible.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://www.penguinlibros.com/es/libros-infantiles-4-anos/10295-libro-el-hilo-invisible-9788417921330",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "El hilo invisible.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://www.penguinlibros.com/es/libros-infantiles-4-anos/10295-libro-el-hilo-invisible-9788417921330",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    },
+    {
+      "id": "09",
+      "titulo": "¡Vaya rabieta!",
+      "autoria": "Mireille d’Allancé",
+      "editorial": "Corimbo",
+      "edad_recomendada": {
+        "min": 3,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Enfado",
+        "Frustración"
+      ],
+      "temas": [],
+      "objetivo_principal": "Expresar las emociones",
+      "objetivos": [
+        "Comprender las emociones",
+        "Expresar las emociones",
+        "Regular las emociones"
+      ],
+      "descripcion": "Ayuda a reconocer el enfado y conversar sobre sus efectos.",
+      "portada": {
+        "ruta": "portadas/09-vaya-rabieta.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://oceano.mx/obras/vaya-rabieta-12939.aspx",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "Vaya rabieta.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://oceano.mx/obras/vaya-rabieta-12939.aspx",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    },
+    {
+      "id": "10",
+      "titulo": "Los tentáculos de Blef: Tristeza",
+      "autoria": "Eva Clemente y Teresa Arias",
+      "editorial": "Ediciones Emonautas",
+      "edad_recomendada": {
+        "min": 3,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Tristeza"
+      ],
+      "temas": [
+        "Consuelo"
+      ],
+      "objetivo_principal": "Expresar las emociones",
+      "objetivos": [
+        "Conocer las emociones",
+        "Comprender las emociones",
+        "Expresar las emociones",
+        "Desarrollar la empatía"
+      ],
+      "descripcion": "Anima a expresar la tristeza y a aceptar el cuidado de otras personas.",
+      "portada": {
+        "ruta": "portadas/10-los-tentaculos-de-blef-tristeza.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://www.feran.es/media/catalogos/Pc1P5LfnpR.pdf",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "Los tentáculos de Blef Tristeza.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://www.feran.es/media/catalogos/Pc1P5LfnpR.pdf",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    },
+    {
+      "id": "11",
+      "titulo": "¿De qué color es un beso?",
+      "autoria": "Rocio Bonilla",
+      "editorial": "Algar Editorial",
+      "edad_recomendada": {
+        "min": 3,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Alegría",
+        "Cariño",
+        "Amor"
+      ],
+      "temas": [
+        "Creatividad"
+      ],
+      "objetivo_principal": "Expresar las emociones",
+      "objetivos": [
+        "Expresar las emociones"
+      ],
+      "descripcion": "Invita a expresar los sentimientos a través de los colores y la imaginación.",
+      "portada": {
+        "ruta": "portadas/11-de-que-color-es-un-beso.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://algareditorial.com/libros-de-carton-castellano/7131-de-que-color-es-un-besocarton-9788491422167.html",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "De qué color es un beso.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://algareditorial.com/libros-de-carton-castellano/7131-de-que-color-es-un-besocarton-9788491422167.html",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    },
+    {
+      "id": "12",
+      "titulo": "Los tentáculos de Blef: Miedo",
+      "autoria": "Teresa Arias y Eva Clemente",
+      "editorial": "Ediciones Emonautas",
+      "edad_recomendada": {
+        "min": 3,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Miedo"
+      ],
+      "temas": [
+        "Pedir ayuda"
+      ],
+      "objetivo_principal": "Expresar las emociones",
+      "objetivos": [
+        "Conocer las emociones",
+        "Comprender las emociones",
+        "Expresar las emociones",
+        "Regular las emociones"
+      ],
+      "descripcion": "Anima a hablar de los miedos y pedir compañía cuando se necesita.",
+      "portada": {
+        "ruta": "portadas/12-los-tentaculos-de-blef-miedo.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://www.feran.es/media/catalogos/Pc1P5LfnpR.pdf",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "Los tentáculos de Blef Miedo.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://www.feran.es/media/catalogos/Pc1P5LfnpR.pdf",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    },
+    {
+      "id": "13",
+      "titulo": "Tengo un volcán",
+      "autoria": "Míriam Tirado",
+      "editorial": "Carambuco Ediciones",
+      "edad_recomendada": {
+        "min": 3,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Enfado",
+        "Frustración",
+        "Calma"
+      ],
+      "temas": [
+        "Respiración"
+      ],
+      "objetivo_principal": "Regular las emociones",
+      "objetivos": [
+        "Comprender las emociones",
+        "Regular las emociones"
+      ],
+      "descripcion": "Ayuda a reconocer el enfado y presenta la respiración como herramienta para recuperar la calma.",
+      "portada": {
+        "ruta": "portadas/13-tengo-un-volcan.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://carambucoediciones.com/producto/tengo-un-volcan/",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "Tengo un volcán.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://carambucoediciones.com/producto/tengo-un-volcan/",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    },
+    {
+      "id": "14",
+      "titulo": "Tengo un volcán y no quiero respirar",
+      "autoria": "Míriam Tirado",
+      "editorial": "Carambuco Ediciones",
+      "edad_recomendada": {
+        "min": 4,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Enfado",
+        "Frustración",
+        "Calma"
+      ],
+      "temas": [
+        "Regulación"
+      ],
+      "objetivo_principal": "Regular las emociones",
+      "objetivos": [
+        "Comprender las emociones",
+        "Regular las emociones"
+      ],
+      "descripcion": "Presenta distintas herramientas para acompañar el enfado cuando respirar no ayuda.",
+      "portada": {
+        "ruta": "portadas/14-tengo-un-volcan-y-no-quiero-respirar.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://carambucoediciones.com/producto/tengo-un-volcan-y-no-quiero-respirar-en-tapa-dura/",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "Tengo un volcán y no quiero repirar .png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://carambucoediciones.com/producto/tengo-un-volcan-y-no-quiero-respirar-en-tapa-dura/",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    },
+    {
+      "id": "15",
+      "titulo": "Respira",
+      "autoria": "Inês Castel-Branco",
+      "editorial": "AKIARA books",
+      "edad_recomendada": {
+        "min": 4,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Miedo",
+        "Nerviosismo",
+        "Inquietud",
+        "Calma"
+      ],
+      "temas": [
+        "Respiración"
+      ],
+      "objetivo_principal": "Regular las emociones",
+      "objetivos": [
+        "Regular las emociones"
+      ],
+      "descripcion": "Propone ejercicios de respiración para conectar con el cuerpo y favorecer el bienestar.",
+      "portada": {
+        "ruta": "portadas/15-respira.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://akiarabooks.com/es/libro/respira/",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "Respira.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://akiarabooks.com/es/libro/respira/",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    },
+    {
+      "id": "16",
+      "titulo": "El monstruo de colores. Doctor de emociones",
+      "autoria": "Anna Llenas",
+      "editorial": "Editorial Flamboyant",
+      "edad_recomendada": {
+        "min": 4,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Alegría",
+        "Tristeza",
+        "Miedo",
+        "Enfado",
+        "Calma"
+      ],
+      "temas": [
+        "Regulación"
+      ],
+      "objetivo_principal": "Regular las emociones",
+      "objetivos": [
+        "Conocer las emociones",
+        "Comprender las emociones",
+        "Expresar las emociones",
+        "Regular las emociones"
+      ],
+      "descripcion": "Invita a escuchar las emociones y explorar herramientas de regulación.",
+      "portada": {
+        "ruta": "portadas/16-el-monstruo-de-colores-doctor-de-emociones.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://editorialflamboyant.com/collections/all/products/el-monstruo-de-colores-doctor-de-emociones",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "El monstruo de colores. Doctor de emociones.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://editorialflamboyant.com/collections/all/products/el-monstruo-de-colores-doctor-de-emociones",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    },
+    {
+      "id": "17",
+      "titulo": "El conejo escuchó",
+      "autoria": "Cori Doerrfeld",
+      "editorial": "Dial Books",
+      "edad_recomendada": {
+        "min": 3,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Tristeza",
+        "Enfado",
+        "Frustración"
+      ],
+      "temas": [
+        "Escucha",
+        "Acompañamiento"
+      ],
+      "objetivo_principal": "Desarrollar la empatía",
+      "objetivos": [
+        "Comprender las emociones",
+        "Expresar las emociones",
+        "Desarrollar la empatía"
+      ],
+      "descripcion": "Invita a escuchar y acompañar a otras personas en momentos difíciles.",
+      "portada": {
+        "ruta": "portadas/17-el-conejo-escucho.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://www.penguinrandomhouseretail.com/wp-content/uploads/2026/01/FINAL-Libros-en-Espanol-2026-Catalog-1.pdf",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "El consejo escuchó.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://www.penguinrandomhouseretail.com/wp-content/uploads/2026/01/FINAL-Libros-en-Espanol-2026-Catalog-1.pdf",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": "Referencia a edición bilingüe; comprobar edición exacta antes de publicar."
+    },
+    {
+      "id": "18",
+      "titulo": "Monstruo Azul",
+      "autoria": "Olga de Dios",
+      "editorial": "Apila Ediciones",
+      "edad_recomendada": {
+        "min": 3,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [],
+      "temas": [
+        "Empatía",
+        "Respeto",
+        "Convivencia",
+        "Cuidado"
+      ],
+      "objetivo_principal": "Desarrollar la empatía",
+      "objetivos": [
+        "Comprender las emociones",
+        "Desarrollar la empatía"
+      ],
+      "descripcion": "Fomenta la empatía y la reflexión sobre cómo nuestras acciones afectan a otras personas.",
+      "portada": {
+        "ruta": "portadas/18-monstruo-azul.jpg",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://www.apilaediciones.com/producto/monstruo-azul/",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "La autora publica la obra bajo CC BY-NC-SA; verificar alcance, versión y condiciones para la portada antes de usarla.",
+        "licencia_fuente": "https://olgadedios.es/obra/monstruo-azul/",
+        "archivo_original": "MonstruoAzul_0Portada_OlgadeDios.jpg",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://www.apilaediciones.com/producto/monstruo-azul/",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    },
+    {
+      "id": "19",
+      "titulo": "Por cuatro esquinitas de nada",
+      "autoria": "Jérôme Ruillier",
+      "editorial": "Editorial Juventud",
+      "edad_recomendada": {
+        "min": 3,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Tristeza",
+        "Alegría"
+      ],
+      "temas": [
+        "Inclusión",
+        "Pertenencia",
+        "Diferencias"
+      ],
+      "objetivo_principal": "Desarrollar la empatía",
+      "objetivos": [
+        "Comprender las emociones",
+        "Desarrollar la empatía"
+      ],
+      "descripcion": "Invita a valorar las diferencias y a comprender cómo se siente quien queda excluido.",
+      "portada": {
+        "ruta": "portadas/19-por-cuatro-esquinitas-de-nada.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://canallector.com/libros/5782-por-cuatro-esquinitas-de-nada",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "Por cuatro esquinitas de nada.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://canallector.com/libros/5782-por-cuatro-esquinitas-de-nada",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    },
+    {
+      "id": "20",
+      "titulo": "El cazo de Lorenzo",
+      "autoria": "Isabelle Carrier",
+      "editorial": "Editorial Juventud",
+      "edad_recomendada": {
+        "min": 4,
+        "max": 6,
+        "tipo": "orientación pedagógica para lectura compartida; no es la edad oficial de la editorial"
+      },
+      "emociones": [
+        "Tristeza",
+        "Frustración"
+      ],
+      "temas": [
+        "Empatía",
+        "Autoestima",
+        "Aceptación"
+      ],
+      "objetivo_principal": "Desarrollar la empatía",
+      "objetivos": [
+        "Comprender las emociones",
+        "Desarrollar la empatía"
+      ],
+      "descripcion": "Fomenta la empatía, la aceptación y el respeto por la diversidad.",
+      "portada": {
+        "ruta": "portadas/20-el-cazo-de-lorenzo.png",
+        "estado": "imagen aportada por la persona usuaria",
+        "fuente": "https://www.editorialjuventud.es/el-cazo-de-lorenzo-9788426137814/",
+        "tipo_fuente": "El enlace fuente es una referencia bibliográfica y no acredita la procedencia de esta copia",
+        "licencia": "No verificada; autorización de publicación pendiente",
+        "licencia_fuente": null,
+        "archivo_original": "El cazo de Lorenzo.png",
+        "fuente_imagen": "Archivo aportado por la persona usuaria; URL de procedencia exacta no facilitada"
+      },
+      "fuentes": [
+        {
+          "url": "https://www.editorialjuventud.es/el-cazo-de-lorenzo-9788426137814/",
+          "tipo": "Referencia bibliográfica",
+          "consultada": "2026-12-10"
+        }
+      ],
+      "notas": null
+    }
+  ]
+}

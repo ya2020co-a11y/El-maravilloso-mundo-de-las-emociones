@@ -1,0 +1,224 @@
+/* Recursos: bocadillo de la niña lectora (anclado a la ilustración) y biblioteca de cuentos con filtros.
+   Las medidas del bocadillo van en cqw (ancho de .portada-marco = ancho visible de la imagen), así sigue
+   a la niña aunque cambie el tamaño de la ventana. Niña en la imagen 1344×756: cabeza ≈ x 290, y 572. */
+.portada-marco{container-type:inline-size}
+
+:root{
+  --crema:#fbf3e2;
+  --trazo:#8b6b4e;
+  --salvia:#c3d3b6;
+  --salvia-2:#b0c6a2;
+  --rosa:#f0cfd2;
+  --amarillo:#f6e7bd;
+}
+
+/* Bocadillo */
+.guia{
+  position:absolute;z-index:1;
+  left:12.5cqw;bottom:29%;
+  width:clamp(270px,24cqw,380px);
+  padding:clamp(18px,1.5cqw,24px) clamp(22px,1.8cqw,28px) clamp(15px,1.25cqw,20px);
+  color:var(--ink);font-family:var(--font);
+  filter:drop-shadow(0 2px 5px rgba(90,62,30,.13));
+}
+.guia[hidden]{display:none}
+.guia-forma{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+.guia-papel,.guia-cola-papel{fill:var(--crema)}
+.guia-papel{stroke:var(--trazo);stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.guia-cola{
+  position:absolute;z-index:0;overflow:visible;
+  top:calc(100% - 4px);left:8.8cqw;width:4.5cqw;height:calc(2.5cqw + 4px);min-width:22px
+}
+.guia-cola-trazo{fill:none;stroke:var(--trazo);stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.guia-estrella{position:absolute;top:-10px;right:14px;width:22px;height:22px;transform:rotate(14deg);pointer-events:none}
+
+.guia-paso{position:relative}
+.guia-paso[hidden]{display:none}
+.guia-cita{margin:0}
+.guia-cita p{margin:0;font-style:italic;font-size:clamp(15px,1.3cqw,20px);line-height:1.38}
+.guia-cita footer{margin-top:.45em;font-size:clamp(12px,.95cqw,14.5px);color:#6d5643;text-align:right}
+.guia-texto{margin:0 0 .8em;font-size:clamp(14.5px,1.2cqw,18.5px);line-height:1.42}
+
+.guia-acciones{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:.75em}
+.guia-boton{
+  display:inline-flex;align-items:center;gap:.45em;
+  font-family:var(--font);font-weight:700;font-size:clamp(13.5px,1.05cqw,16px);line-height:1.2;color:var(--ink);
+  background:var(--salvia);padding:.45em .95em;
+  border:1px solid rgba(110,84,58,.38);border-radius:16px 11px 15px 10px / 12px 15px 11px 14px;
+  box-shadow:0 1px 2px rgba(90,62,30,.12);
+  transition:transform .25s ease,background-color .25s ease
+}
+.guia-boton:hover{transform:scale(1.04);background:var(--salvia-2)}
+.guia-siguiente{margin-left:auto}
+.guia-invitar{background:var(--amarillo);text-align:left}
+.guia-invitar:hover{background:#f1dda3}
+.guia-invitar img{width:1.6em;height:auto;flex:none}
+.guia-saltar,.guia-volver{
+  font-family:var(--font);font-size:clamp(12px,.92cqw,14px);color:#7a6350;
+  text-decoration:underline;text-decoration-color:rgba(122,99,80,.4);text-underline-offset:3px
+}
+.guia-saltar:hover,.guia-volver:hover{color:var(--ink)}
+.guia-volver{display:block;margin-top:.6em}
+
+/* Animaciones suaves */
+.guia{transition:opacity .32s ease,transform .32s ease}
+.guia.entrando{animation:guia-entra .55s ease-out both}
+.guia.saliendo{opacity:0;transform:translateY(4px)}
+@keyframes guia-entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Móvil y tableta vertical: el bocadillo pasa a ser una hoja de papel bajo la ilustración, con la cola hacia la niña. */
+@media (max-width:900px){
+  .guia{position:relative;left:auto;bottom:auto;order:1;width:auto;margin:22px 12px 8px;padding:16px 18px 14px}
+  .guia-cola{top:auto;bottom:calc(100% - 4px);left:calc(21.6cqw - 12px - 2px);width:30px;height:20px;transform:scaleY(-1)}
+  .guia-cita p{font-size:17px}
+  .guia-cita footer{font-size:13px}
+  .guia-texto{font-size:16.5px}
+  .guia-boton{font-size:15px;padding:.55em 1em}
+  .guia-saltar,.guia-volver{font-size:14px;padding:6px 0}
+  .guia-acciones{flex-wrap:wrap}
+}
+
+/* Biblioteca */
+.biblioteca{
+  position:relative;scroll-margin-top:0;padding:clamp(36px,5vw,72px) clamp(16px,4vw,56px) clamp(40px,6vw,80px);
+  background:
+    radial-gradient(ellipse at 20% 0%,rgba(195,211,182,.35),transparent 60%),
+    radial-gradient(ellipse at 90% 30%,rgba(240,207,210,.28),transparent 55%),
+    #f8f1e1;
+  border-top:1px solid rgba(139,107,78,.18)
+}
+.biblioteca[hidden]{display:none}
+.biblioteca.visible{animation:biblioteca-entra .6s ease-out both}
+@keyframes biblioteca-entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.biblioteca-cabecera{text-align:center;max-width:760px;margin:0 auto clamp(22px,3vw,36px)}
+.biblioteca h2{margin:0;font-size:clamp(26px,3vw,42px);line-height:1.15;color:#3b2c24;scroll-margin-top:16px}
+.biblioteca h2:focus{outline:none}
+.biblioteca-sub{margin:.4em 0 0;font-size:clamp(16px,1.4vw,20px);color:#6d5643;font-style:italic}
+
+.filtros{
+  max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:0;
+  background:rgba(255,250,240,.55);border:1px solid rgba(139,107,78,.18);border-radius:20px 14px 18px 16px / 16px 18px 14px 20px;padding:6px 22px 14px
+}
+/* Cada grupo es una fila: título a la izquierda y opciones en horizontal. */
+.filtro{border:0;margin:0;padding:12px 0;min-width:0;display:flow-root}
+.filtro+.filtro{box-shadow:0 -1px 0 rgba(139,107,78,.16)}
+.filtro legend{float:left;width:170px;padding:8px 0 0;margin:0;font-weight:700;font-size:16px;color:#4a382c}
+.filtro .chips{margin-left:188px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--font);font-size:15px;line-height:1.2;color:var(--ink);
+  background:#fffaf0;padding:7px 13px;border:1px solid rgba(110,84,58,.3);
+  border-radius:14px 10px 13px 9px / 10px 13px 9px 12px;transition:transform .2s ease,background-color .2s ease
+}
+.chip:hover{transform:scale(1.03);background:#fbf0dc}
+.chip[aria-pressed="true"]{background:var(--salvia);border-color:rgba(80,100,70,.5);font-weight:700}
+.punto{width:11px;height:11px;border-radius:50% 45% 52% 48%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.filtros-pie{display:flex;gap:18px;align-items:center;justify-content:space-between;border-top:1px dashed rgba(139,107,78,.3);padding-top:12px}
+.resultado{margin:0;color:#6d5643;font-size:15px}
+.quitar{font-size:15px;color:#7a6350;text-decoration:underline;text-underline-offset:3px}
+
+.libros{list-style:none;margin:26px auto 0;padding:0;max-width:1100px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:22px}
+.libro{
+  display:flex;flex-direction:column;background:#fffaf0;overflow:hidden;
+  border:1px solid rgba(139,107,78,.22);border-radius:18px 12px 16px 13px / 13px 16px 12px 18px;
+  box-shadow:0 2px 6px rgba(90,62,30,.07);animation:libro-entra .5s ease-out both;animation-delay:calc(var(--n) * 45ms)
+}
+.libro[hidden]{display:none}
+@keyframes libro-entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* Portada entera, con su proporción: sin recortes (contain) sobre un fondo de papel. */
+.libro-tapa{
+  height:230px;padding:16px;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 40%,#f6eedb,#efe4cc);border-bottom:1px solid rgba(139,107,78,.15)
+}
+.libro-tapa img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:3px 6px 6px 3px;box-shadow:1px 3px 8px rgba(70,45,20,.22)}
+.libro-tapa.sin-imagen .libro-tapa-titulo{
+  width:140px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;
+  font-weight:700;font-size:15px;line-height:1.25;background:var(--rosa);border-radius:3px 8px 8px 3px;box-shadow:1px 3px 8px rgba(70,45,20,.18)
+}
+.libro-cuerpo{min-width:0;padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.libro h3{margin:0;font-size:18px;line-height:1.2}
+.libro-autor{margin:0;font-size:13.5px;color:#6d5643}
+.libro-edad{margin:0;align-self:flex-start;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:10px;background:var(--amarillo)}
+.libro-resumen{margin:2px 0;font-size:14.5px;line-height:1.4}
+.libro-etiquetas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.libro-etiquetas li{font-size:12.5px;padding:2px 8px;border-radius:10px;background:#e9efe2}
+.libro-etiquetas li.principal{background:var(--salvia);font-weight:700}
+.libro-emociones{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:#5b4637}
+.emo{display:inline-flex;align-items:center;gap:5px}
+.libro-temas{margin:0;font-size:12.5px;color:#7a6350;font-style:italic}
+.libro-fuente{margin-top:auto;padding-top:4px;font-size:12.5px;color:#7a6350;text-decoration:underline;text-decoration-color:rgba(122,99,80,.4);text-underline-offset:3px;align-self:flex-start}
+.sin-libros{text-align:center;color:#6d5643;margin:24px 0 0}
+.biblioteca-reiniciar{text-align:center;margin:34px 0 0}
+.biblioteca-reiniciar .guia-volver{display:inline;font-size:15px}
+
+@media (max-width:700px){
+  .filtros{padding:4px 14px 12px}
+  .filtro legend{float:none;width:auto;padding:0 0 8px}
+  .filtro .chips{margin-left:0}
+  .chip{font-size:14px;padding:6px 11px}
+}
+@media (max-width:520px){
+  .libros{grid-template-columns:1fr 1fr;gap:12px}
+  .libro-tapa{height:170px;padding:10px}
+  .libro-cuerpo{padding:10px 11px 12px}
+  .libro h3{font-size:15.5px}
+  .libro-resumen{font-size:13.5px}
+}
+@media (max-width:359px){.libros{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){
+  .guia,.guia.entrando,.biblioteca.visible,.libro{animation:none!important;transition:none!important}
+  .guia-boton:hover,.chip:hover{transform:none}
+}
+
+/* Tarjeta «¿Tienes un cuento recomendable?» */
+.libro-sugerencia{
+  display:flex;flex-direction:column;background:#fdf3e1;
+  border:1.5px dashed rgba(139,107,78,.4);border-radius:18px 12px 16px 13px / 13px 16px 12px 18px;overflow:hidden;
+  animation:libro-entra .5s ease-out both;animation-delay:calc(20 * 45ms)
+}
+.sug-portada{height:230px;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 45%,#fbe9ee,#f4e4d0)}
+.sug-portada img{max-height:100%;width:auto;height:auto}
+.sug-cuerpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.sug-cuerpo h3{margin:0;font-size:18px;line-height:1.2}
+.sug-cuerpo>p{margin:0;font-size:15px;color:#5b4637}
+.sug-abrir{align-self:flex-start;background:var(--rosa);text-decoration:none;margin-top:4px}
+.sug-abrir:hover{background:#ebbec3}
+.sug-abrir:focus-visible,.sug-enlace:focus-visible{outline:3px solid #65428b;outline-offset:3px}
+.sug-enlace{
+  align-self:flex-start;font-size:15px;font-weight:700;color:#8a4a5a;
+  text-decoration:underline;text-decoration-color:rgba(138,74,90,.4);text-underline-offset:3px;border-radius:4px
+}
+.sug-enlace:hover{color:var(--ink);text-decoration-color:currentColor}
+.sug-cuerpo>p.sug-aviso{
+  margin-top:4px;padding:8px 10px;font-size:13px;line-height:1.35;color:#5b4637;
+  background:rgba(240,207,210,.38);border-left:3px solid #e7a9b3;border-radius:4px 10px 10px 4px
+}
+.sug-cuerpo>p.sug-pie{margin-top:auto;padding-top:6px;font-size:13.5px;font-style:italic;color:#7a6350}
+
+/* Monstruos decorativos: solo en márgenes vacíos, detrás del contenido y sin recibir clics. */
+.biblioteca{overflow:clip}
+.biblioteca>*:not(.biblio-deco){position:relative;z-index:1}
+.biblio-deco{position:absolute;inset:0;z-index:0;pointer-events:none}
+.biblio-deco .m{position:absolute;width:auto;height:var(--h,120px);opacity:.95;transform:rotate(var(--r,0deg))}
+/* Junto al título (hay hueco a ambos lados del texto centrado). */
+.m-alegria{--h:120px;--r:-6deg;top:clamp(20px,3vw,44px);left:calc(50% - 560px)}
+.m-calma{--h:112px;--r:5deg;top:clamp(26px,3.2vw,50px);right:calc(50% - 560px)}
+/* Márgenes laterales, repartidos a lo largo de la biblioteca. */
+.m-tristeza{--r:-4deg;top:22%;left:calc(50% - 550px - 150px)}
+.m-miedo{--r:5deg;top:40%;left:calc(50% - 550px - 140px)}
+.m-sorpresa{--r:-3deg;top:58%;left:calc(50% - 550px - 150px)}
+.m-verguenza{--r:4deg;top:76%;left:calc(50% - 550px - 135px)}
+.m-enfado{--r:4deg;top:26%;right:calc(50% - 550px - 150px)}
+.m-ilusion{display:none}
+.m-orgullo{--r:3deg;top:50%;right:calc(50% - 550px - 140px)}
+.m-preocupacion{--r:-4deg;top:74%;right:calc(50% - 550px - 155px)}
+/* Sin márgenes suficientes: se ocultan los laterales; junto al título solo si cabe. */
+@media (max-width:1439px){.m-tristeza,.m-miedo,.m-sorpresa,.m-verguenza,.m-enfado,.m-ilusion,.m-orgullo,.m-preocupacion{display:none}}
+@media (max-width:1199px){.m-alegria{left:12px;--h:96px}.m-calma{right:12px;--h:90px}}
+@media (max-width:1023px){
+  /* Pantallas estrechas: dos monstruos pequeños abajo, a los lados de «Volver a la introducción». */
+  .m-alegria,.m-calma{--h:64px;top:auto;bottom:clamp(18px,4vw,40px)}
+  .m-alegria{left:12px}.m-calma{right:12px}
+}
+@media (max-width:520px){.libro-sugerencia{grid-column:1/-1}.sug-portada{height:150px}}

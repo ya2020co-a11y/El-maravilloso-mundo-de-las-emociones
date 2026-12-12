@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="Familias: un rincón para que madres, padres y familias compartan cómo acompañan las emociones de sus hijos.">
+ <title>Familias · La casita de las emociones</title>
+ <meta name="claude:search" content="Página Familias de un sitio infantil sobre emociones: una ilustración en acuarela de varias familias sentadas en la hierba bajo un árbol, frente a un tablón de madera titulado Foro con bocadillos de colores. Un pequeño monstruo de colores con un corazón pasea de un lado a otro por la hierba. Al pulsar el tablón se entra en el foro Entre familias.">
+ <link rel="preload" href="assets/juegos/Andika-Regular.ttf" as="font" type="font/ttf" crossorigin>
+ <link rel="icon" href="assets/familias/nav-familias.webp" type="image/webp">
+ <link rel="stylesheet" href="familias.css">
+</head>
+<body>
+ <div class="familias">
+  <header class="header" id="header">
+   <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menú <span aria-hidden="true">☰</span></button>
+   <nav class="navigation" id="navigation" aria-label="Navegación principal">
+    <a class="nav-item" href="index.html" style="--ix:541;--iy:19;--iw:45;--ih:36;--tx:593;--tw:63"><img src="assets/familias/nav-inicio.webp" alt="" width="45" height="36"><span>Inicio</span></a>
+    <a class="nav-item" href="explorar.html" style="--ix:706;--iy:17;--iw:46;--ih:40;--tx:762;--tw:97"><img src="assets/familias/nav-explorar.webp" alt="" width="46" height="40"><span>Explorar</span></a>
+    <a class="nav-item" href="juegos.html" style="--ix:892;--iy:19;--iw:48;--ih:37;--tx:948;--tw:79"><img src="assets/familias/nav-juegos.webp" alt="" width="48" height="37"><span>Juegos</span></a>
+    <a class="nav-item selected" href="familias.html" aria-current="page" style="--ix:1070;--iy:15;--iw:54;--ih:42;--tx:1135;--tw:89"><img src="assets/familias/nav-familias.webp" alt="" width="54" height="42"><span>Familias</span></a>
+    <a class="nav-item" style="--ix:1274;--iy:17;--iw:47;--ih:40;--tx:1332;--tw:101" href="recursos.html"><img src="assets/familias/nav-recursos.webp" alt="" width="47" height="40"><span>Recursos</span></a>
+   </nav>
+  </header>
+  <div class="scroller" id="scroller">
+  <div class="stage" id="stage">
+   <img class="scene" src="assets/familias/foro.webp" alt="Ilustración en acuarela: bajo un gran árbol, cinco personas sentadas en la hierba conversan frente a un tablón de madera con el título «Foro» y tres bocadillos de colores." width="1585" height="992" fetchpriority="high">
+
+
+   <main>
+    <h1 class="sr-only">Familias</h1>
+    <a class="foro-link" href="foro.html"><span class="foro-tag">Entrar al foro <span aria-hidden="true">→</span></span><span class="sr-only"> «Entre familias»</span></a>
+    <div class="bocadillo" id="bocadillo" role="status">
+     <p>¡Haz clic en el panel del <strong>Foro</strong> para unirte a nuestra comunidad de familias!</p>
+     <button class="bocadillo-ok" type="button">¡Vale!</button>
+    </div>
+    <div class="monstruo" id="monstruo" aria-hidden="true"><span class="monstruo-paso"><img src="assets/familias/monstruo.webp" alt="" width="134" height="142"></span></div>
+   </main>
+  </div>
+  </div>
+ </div>
+ <script src="menu.js"></script>
+ <script src="familias.js"></script>
+</body>
+</html>

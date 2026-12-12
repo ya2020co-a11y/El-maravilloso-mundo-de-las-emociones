@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="Explorar: un jardín de colinas donde viven los monstruos de las emociones. Acercaos a cada uno para verlo moverse.">
+ <title>Explorar · La casita de las emociones</title>
+ <meta name="claude:search" content="Página Explorar de un sitio infantil sobre emociones: un jardín pintado de colinas verdes y flores con un camino hacia una puerta rosa, donde se asoman seis monstruos de colores. Al entrar, el monstruo amarillo da la bienvenida en un bocadillo; al pulsar «¡Vamos a explorar!» los demás monstruos brillan y muestran una etiqueta de papel, al acercar el ratón cada uno se anima y al pulsarlo se abre un libro ilustrado que se hojea pasando páginas.">
+ <link rel="preload" href="assets/juegos/Andika-Regular.ttf" as="font" type="font/ttf" crossorigin>
+ <link rel="icon" href="assets/explorar/nav-explorar.webp" type="image/webp">
+ <link rel="stylesheet" href="explorar.css">
+ <link rel="stylesheet" href="explorar-guia.css">
+ <link rel="stylesheet" href="explorar-layout.css">
+ <link rel="stylesheet" href="explorar-libro.css">
+</head>
+<body>
+ <div class="explorar">
+  <header class="header">
+   <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menú <span aria-hidden="true">☰</span></button>
+   <nav class="navigation" id="navigation" aria-label="Navegación principal">
+    <a class="nav-item" href="index.html" style="--nx:618;--iy:12"><img src="assets/explorar/nav-inicio.webp" alt="" width="44" height="38"><span>Inicio</span></a>
+    <a class="nav-item selected" href="explorar.html" aria-current="page" style="--nx:800;--iy:14"><img src="assets/explorar/nav-explorar.webp" alt="" width="46" height="36"><span>Explorar</span></a>
+    <a class="nav-item" href="juegos.html" style="--nx:1007;--iy:18"><img src="assets/explorar/nav-juegos.webp" alt="" width="46" height="32"><span>Juegos</span></a>
+    <a class="nav-item" href="familias.html" style="--nx:1197;--iy:15"><img src="assets/explorar/nav-familias.webp" alt="" width="44" height="35"><span>Familias</span></a>
+    <a class="nav-item" style="--nx:1408;--iy:16" href="recursos.html"><img src="assets/explorar/nav-recursos.webp" alt="" width="44" height="34"><span>Recursos</span></a>
+   </nav>
+  </header>
+
+  <main class="garden-scroll">
+   <h1 class="sr-only">Explorar</h1>
+   <div class="garden" id="garden">
+    <img class="scene" src="assets/explorar/jardin.webp" alt="Ilustración: un jardín de colinas verdes y flores con un camino que lleva a una puerta rosa. Una madre y su hijo caminan por el camino y entre las colinas se asoman seis monstruos de colores." width="1659" height="948" fetchpriority="high">
+    <div class="monster" data-emotion="tristeza">
+     <span class="body" style="--x:1207;--y:116;--w:109;--h:114"><img src="assets/explorar/tristeza.webp" alt="" width="109" height="114"></span>
+     <img class="hill" src="assets/explorar/tristeza-colina.webp" alt="" width="137" height="47" style="--x:1193;--y:197;--w:137;--h:47">
+     <span class="fx" style="--x:1207;--y:116;--w:109;--h:114"><i></i><i></i><i></i><i></i><i></i></span>
+     <button class="monster-hit" type="button" style="--x:1207;--y:116;--w:109;--h:114"><span class="sr-only">Tristeza</span></button>
+    </div>
+    <div class="monster" data-emotion="sorpresa">
+     <span class="body" style="--x:324;--y:164;--w:108;--h:131"><img src="assets/explorar/sorpresa.webp" alt="" width="108" height="131"></span>
+     <img class="hill" src="assets/explorar/sorpresa-colina.webp" alt="" width="136" height="76" style="--x:310;--y:238;--w:136;--h:76">
+     <img class="decor sorpresa-marcas" src="assets/explorar/sorpresa-marcas.webp" alt="" width="31" height="51" style="--x:318;--y:155;--w:31;--h:51">
+     <span class="fx" style="--x:324;--y:164;--w:108;--h:131"><i></i><i></i><i></i><i></i><i></i></span>
+     <button class="monster-hit" type="button" style="--x:324;--y:164;--w:108;--h:131"><span class="sr-only">Sorpresa</span></button>
+    </div>
+    <div class="monster" data-emotion="calma">
+     <span class="body" style="--x:443;--y:353;--w:148;--h:193"><img src="assets/explorar/calma.webp" alt="" width="148" height="193"></span>
+     <img class="hill" src="assets/explorar/calma-colina.webp" alt="" width="176" height="62" style="--x:429;--y:498;--w:176;--h:62">
+     <img class="decor calma-ondas" src="assets/explorar/calma-ondas.webp" alt="" width="28" height="57" style="--x:411;--y:440;--w:28;--h:57">
+     <span class="fx" style="--x:443;--y:353;--w:148;--h:193"><i></i><i></i><i></i><i></i><i></i></span>
+     <button class="monster-hit" type="button" style="--x:443;--y:353;--w:148;--h:193"><span class="sr-only">Calma</span></button>
+    </div>
+    <div class="monster" data-emotion="miedo">
+     <span class="body" style="--x:894;--y:377;--w:196;--h:209"><img src="assets/explorar/miedo.webp" alt="" width="196" height="209"></span>
+     <img class="hill" src="assets/explorar/miedo-colina.webp" alt="" width="224" height="78" style="--x:880;--y:526;--w:224;--h:78">
+     <img class="decor miedo-rayitas" src="assets/explorar/miedo-rayitas.webp" alt="" width="69" height="46" style="--x:1002;--y:357;--w:69;--h:46">
+     <img class="decor miedo-temblor-i" src="assets/explorar/miedo-temblor-i.webp" alt="" width="40" height="74" style="--x:860;--y:459;--w:40;--h:74">
+     <img class="decor miedo-temblor-d" src="assets/explorar/miedo-temblor-d.webp" alt="" width="35" height="63" style="--x:1085;--y:461;--w:35;--h:63">
+     <span class="fx" style="--x:894;--y:377;--w:196;--h:209"><i></i><i></i><i></i><i></i><i></i></span>
+     <button class="monster-hit" type="button" style="--x:894;--y:377;--w:196;--h:209"><span class="sr-only">Miedo</span></button>
+    </div>
+    <div class="monster" data-emotion="alegria">
+     <span class="body" style="--x:251;--y:651;--w:287;--h:238"><img src="assets/explorar/alegria.webp" alt="" width="287" height="238"></span>
+     <img class="hill" src="assets/explorar/alegria-colina.webp" alt="" width="315" height="78" style="--x:237;--y:836;--w:315;--h:78">
+     <span class="fx" style="--x:251;--y:651;--w:287;--h:238"><i></i><i></i><i></i><i></i><i></i></span>
+     <button class="monster-hit" type="button" aria-controls="guia-bocadillo" aria-expanded="false" style="--x:251;--y:651;--w:287;--h:238"><span class="sr-only">Alegría</span></button>
+    </div>
+    <div class="monster" data-emotion="enfado">
+     <span class="body" style="--x:1088;--y:683;--w:281;--h:218"><img src="assets/explorar/enfado.webp" alt="" width="281" height="218"></span>
+     <img class="hill" src="assets/explorar/enfado-colina.webp" alt="" width="309" height="49" style="--x:1074;--y:870;--w:309;--h:49">
+     <img class="decor enfado-rayo-i" src="assets/explorar/enfado-rayo-i.webp" alt="" width="67" height="82" style="--x:1095;--y:671;--w:67;--h:82">
+     <img class="decor enfado-rayo-d" src="assets/explorar/enfado-rayo-d.webp" alt="" width="69" height="96" style="--x:1334;--y:670;--w:69;--h:96">
+     <span class="fx" style="--x:1088;--y:683;--w:281;--h:218"><i></i><i></i><i></i><i></i><i></i></span>
+     <button class="monster-hit" type="button" style="--x:1088;--y:683;--w:281;--h:218"><span class="sr-only">Enfado</span></button>
+    </div>
+    <!-- Guía de bienvenida: capas independientes añadidas encima del jardín; no modifican a los monstruos. -->
+    <div class="guia-halos" aria-hidden="true"></div>
+    <div class="guia-estrellas" aria-hidden="true"></div>
+    <div class="guia-etiquetas" aria-hidden="true">
+     <span class="guia-etiqueta" data-for="calma" style="--lx:517;--ly:344">Nuestra misión</span>
+     <span class="guia-etiqueta" data-for="sorpresa" style="--lx:378;--ly:156">¿Qué es la educación emocional?</span>
+     <span class="guia-etiqueta" data-for="tristeza" style="--lx:1040;--ly:212">¿Por qué es importante<br>desde la infancia?</span>
+     <span class="guia-etiqueta" data-for="miedo" style="--lx:992;--ly:346">¿Qué encontrarás aquí?</span>
+     <span class="guia-etiqueta" data-for="enfado" style="--lx:1228;--ly:674">Todas las emociones son válidas</span>
+    </div>
+    <section class="guia-bocadillo" id="guia-bocadillo" aria-labelledby="guia-titulo" hidden>
+     <div class="guia-texto">
+      <h2 id="guia-titulo">¡Bienvenidos a nuestro mundo!</h2>
+      <p>Cada monstruito tiene algo especial que contaros.</p>
+      <p>¡Haced clic sobre ellos y descubrid nuestro maravilloso mundo de las emociones!</p>
+      <button class="guia-vamos" type="button">¡Vamos a explorar!</button>
+     </div>
+    </section>
+   </div>
+  </main>
+
+  <dialog class="libro" id="libro" aria-labelledby="libro-titulo">
+   <h2 class="sr-only" id="libro-titulo">Nuestra misión</h2>
+   <div class="libro-stage">
+    <div class="libro-book" role="img" aria-describedby="libro-texto">
+     <div class="libro-page izq"></div><div class="libro-page der"></div>
+     <div class="libro-sombra izq"></div><div class="libro-sombra der"></div>
+     <div class="libro-hoja"></div>
+     <button class="libro-siguiente" type="button" aria-label="Siguiente página"></button>
+    </div>
+    <button class="libro-cerrar" type="button" aria-label="Cerrar el libro y volver al jardín">✕</button>
+   </div>
+   <div class="libro-pie">
+    <button class="libro-anterior" type="button" aria-label="Página anterior">← Anterior</button>
+    <p class="libro-progreso" aria-live="polite">1 / 5</p>
+    <button class="libro-volver" type="button" hidden>Volver al jardín</button>
+   </div>
+   <div class="sr-only" id="libro-texto" aria-live="polite">
+    <section><h3>Nuestra misión</h3><p>Queremos crear un espacio donde las familias y los niños puedan descubrir, comprender y aprender a gestionar las emociones juntos.</p><p>Nuestra misión es acompañar a las familias en la educación emocional de sus hijos, ofreciéndoles recursos educativos, juegos interactivos y una comunidad donde compartir experiencias, resolver dudas y aprender unos de otros.</p><p>Porque queremos contribuir a que cada niño crezca sintiéndose comprendido, querido y respetado.</p><p>Siguiente página: ¿Qué es la educación emocional?</p></section>
+    <section hidden><h3>¿Qué es la educación emocional?</h3><p>La educación emocional es un proceso de aprendizaje que nos acompaña a lo largo de toda la vida. Nos ayuda a reconocer, comprender, expresar y regular nuestras emociones, así como a comprender las emociones de los demás.</p><p>Su finalidad no es evitar que los niños sientan tristeza, miedo o enfado, sino proporcionarles herramientas para afrontar las situaciones de la vida cotidiana y favorecer su bienestar personal y social (Bisquerra, 2003).</p><p>No se trata de dejar de sentir, sino de aprender qué hacer con lo que sentimos.</p><p>Siguiente página: ¿Por qué es importante desde la infancia?</p></section>
+    <section hidden><h3>¿Por qué es importante trabajar la educación emocional desde edades tempranas?</h3><p>Entre los 3 y los 6 años, los niños comienzan a desarrollar habilidades emocionales y sociales fundamentales para su vida.</p><p>La evidencia científica muestra que la educación socioemocional durante la primera infancia favorece el desarrollo emocional, social y del aprendizaje, y contribuye a reducir las dificultades emocionales y conductuales (Blewitt et al., 2018).</p><p>Educar las emociones hoy es proporcionarles herramientas para toda la vida.</p><p>Trabajar la educación emocional desde pequeños les ayuda a:</p><ul><li>Conocerse mejor: identificar y comprender lo que sienten.</li><li>Gestionar sus emociones: afrontar la frustración, el miedo o el enfado de forma saludable.</li><li>Relacionarse mejor con los demás: desarrollar la empatía y resolver conflictos.</li><li>Favorecer su bienestar emocional: adquirir herramientas para afrontar las dificultades de la vida.</li><li>Mejorar su aprendizaje: adaptarse al entorno escolar y participar activamente.</li></ul><p>Siguiente página: ¿Qué encontrarás aquí?</p></section>
+    <section hidden><h3>¿Qué encontrarás aquí?</h3><p>Un espacio para descubrir las emociones, aprender y crecer juntos en familia.</p><ul><li>Juegos · Aprender jugando. Un espacio donde los niños, con el acompañamiento de sus familias, pueden aprender a reconocer, comprender, expresar y regular sus emociones a través de cuentos, juegos interactivos, actividades de expresión plástica y técnicas de respiración.</li><li>Foro · Crecer en comunidad. Un espacio de encuentro para las familias donde compartir experiencias, plantear preguntas, resolver dudas, intercambiar ideas y aprender unas de otras.</li><li>Recursos · Encontrar lo que necesitas. Una selección de cuentos infantiles sobre las emociones, con filtros de búsqueda que permiten a las familias encontrar aquellos que mejor se adapten a sus necesidades y a las de sus hijos.</li></ul><p>¡Descubrimos, aprendemos y crecemos juntos!</p><p>Siguiente página: Todas las emociones son válidas</p></section>
+    <section hidden><h3>Todas las emociones son válidas</h3><p>La alegría, la tristeza, el miedo y el enfado forman parte de nuestra vida. Todas las emociones tienen una función y merecen ser escuchadas y comprendidas.</p><p>Aceptar las emociones de los niños no significa permitir cualquier comportamiento, sino acompañarlos y enseñarles a expresar lo que sienten y necesitan de manera respetuosa.</p><p>Por ejemplo, está bien sentirse enfadado, pero no hacer daño a los demás. Podemos expresar nuestro enfado con palabras, pedir ayuda o buscar una solución.</p><p>Ilustración: el monstruo de colores abraza un corazón y sueña con los monstruos de la alegría, la tristeza, el amor, la calma y el miedo.</p></section>
+   </div>
+  </dialog>
+ </div>
+ <script src="explorar-layout.js"></script>
+ <script src="menu.js"></script>
+ <script src="explorar.js"></script>
+ <script src="explorar-guia.js"></script>
+ <script src="explorar-libro.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+/* Página Recursos: la portada (assets/recursos/portada.jpeg, 1344×756) se muestra entera y sin tocar.
+   La tira de papel pintada en la propia imagen ya es la barra de navegación del sitio (mismos iconos,
+   textos y subrayado rosa en Recursos), así que los enlaces reales van encima, transparentes, en el
+   mismo sitio que cada palabra pintada. En pantallas ≤900 px se usa el mismo menú desplegable de siempre. */
+@font-face{font-family:Andika;src:url(assets/juegos/Andika-Regular.ttf);font-display:swap}
+@font-face{font-family:Andika;src:url(assets/juegos/Andika-Bold.ttf);font-weight:700;font-display:swap}
+
+:root{
+  --ink:#2f2622;
+  --paper:#fdf1dc;
+  --font:Andika,"Comic Sans MS",cursive;
+  --fondo:#eef0e1;
+  --ratio:1344/756;           /* proporción exacta de la imagen */
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--fondo);color:var(--ink);font-family:var(--font);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #65428b;outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Portada: la imagen completa, con su proporción; en escritorio cabe entera en la pantalla (sin scroll). */
+main{display:block}
+.portada{
+  position:relative;margin:0;padding:0;
+  display:flex;justify-content:center;align-items:center;overflow:clip;isolation:isolate
+}
+/* Si la pantalla es más ancha que la imagen, a los lados se ve la misma ilustración muy difuminada. */
+.portada-fondo{display:none;
+  position:absolute;inset:-80px;z-index:-1;
+  background:var(--fondo) url(assets/recursos/portada.jpeg) center/cover no-repeat;
+  filter:blur(46px) saturate(.9);opacity:.55
+}
+.portada-marco{position:relative;width:100%;aspect-ratio:var(--ratio)}
+.portada-img{display:block;width:100%;height:100%;object-fit:contain}
+
+/* Escritorio y tableta horizontal: enlaces invisibles sobre cada palabra pintada en la imagen. */
+.menu-button{display:none}
+.header{position:absolute;inset:0 0 auto 0;height:0;z-index:2}
+.navigation{position:static}
+.nav-item{
+  position:absolute;top:0;
+  display:block;color:transparent;font-size:0;border-radius:8px
+}
+.nav-item img,.nav-item span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0}
+.nav-item{height:calc(100cqw * 58 / 1344)}
+.nav-item:nth-child(1){left:26.79%;width:7.59%}
+.nav-item:nth-child(2){left:36.24%;width:9.75%}
+.nav-item:nth-child(3){left:47.77%;width:8.78%}
+.nav-item:nth-child(4){left:58.41%;width:9.45%}
+.nav-item:nth-child(5){left:69.72%;width:10.19%}
+.nav-item:hover{background:rgba(255,255,255,.18)}
+
+/* Móvil y tableta vertical: la imagen entera a todo el ancho y, encima, el menú desplegable del sitio. */
+@media (max-width:900px){
+  .portada{min-height:0;display:block}
+  .portada-fondo{display:none}
+  .portada-marco{width:100%;display:flex;flex-direction:column;aspect-ratio:auto}
+  .portada-img{height:auto;aspect-ratio:var(--ratio)}
+  .header{
+    position:relative;order:-1;height:auto;min-height:56px;display:flex;justify-content:flex-end;align-items:center;
+    padding:8px 12px;background:var(--paper);box-shadow:0 2px 6px rgba(80,60,30,.12)
+  }
+  .menu-button{display:flex;gap:6px;align-items:center;background:#f8b4c1;padding:8px 14px;border-radius:8px;font-size:18px;font-weight:700;box-shadow:0 2px 6px rgba(80,60,30,.2)}
+  .navigation{display:none;position:absolute;right:12px;top:54px;flex-direction:column;align-items:stretch;padding:10px 8px;gap:2px;background:var(--paper);border-radius:14px;box-shadow:0 6px 16px rgba(80,60,30,.22);min-width:200px;z-index:3}
+  .navigation.open{display:flex}
+  .nav-item,.nav-item:nth-child(n){
+    position:relative;left:auto;top:auto;width:auto;height:auto;
+    display:flex;align-items:center;gap:10px;padding:8px 10px;font-size:19px;line-height:1;color:var(--ink);
+    -webkit-text-stroke:calc(.026em) currentColor
+  }
+  .nav-item img,.nav-item span{position:relative;width:auto;height:auto;overflow:visible;clip:auto;opacity:1}
+  .nav-item img{display:block;height:26px;width:auto}
+  .nav-item.selected span:after{content:'';position:absolute;left:-6%;right:-6%;bottom:-12px;height:12px;background:url(assets/explorar/nav-subrayado.webp) center/100% 100% no-repeat}
+  .nav-item:hover{background:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

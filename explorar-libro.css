@@ -1,0 +1,70 @@
+/* Explorar: libro ilustrado que se abre desde los monstruos del jardín.
+   Capa nueva e independiente: no cambia estilos, transform ni animation de los monstruos. */
+.guia-etiqueta.is-shown{pointer-events:auto;cursor:pointer}
+
+.libro{
+  --bw:900px;--bh:390px;
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;
+  border:0;background:transparent;color:#fff;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  font-family:var(--font)
+}
+.libro:not([open]){display:none}
+.libro::backdrop{background:rgba(32,26,18,0);transition:background .45s ease}
+.libro.is-in::backdrop{background:rgba(32,26,18,.55)}
+.libro-stage{position:relative;opacity:0;transform:translateY(18px) scale(.94);transition:opacity .45s ease,transform .55s cubic-bezier(.2,1.1,.35,1)}
+.libro.is-in .libro-stage{opacity:1;transform:none}
+.libro.is-out .libro-stage{opacity:0;transform:translateY(10px) scale(.97);transition-duration:.35s}
+
+/* El libro: las imágenes ya incluyen papel y lomo; solo se añade una sombra suave alrededor. */
+.libro-book{
+  position:relative;width:var(--bw);height:var(--bh);
+  perspective:calc(var(--bw) * 2.2);
+  filter:drop-shadow(0 18px 22px rgba(20,12,4,.38)) drop-shadow(0 3px 5px rgba(20,12,4,.25));
+  touch-action:none;user-select:none;-webkit-user-select:none
+}
+.libro-page{position:absolute;top:0;height:100%;width:50%;background-repeat:no-repeat;background-size:200% 100%}
+.libro-page.izq{left:0;background-position:0 0}
+.libro-page.der{left:50%;background-position:100% 0}
+.libro-sombra{position:absolute;top:0;height:100%;width:50%;pointer-events:none;opacity:0}
+.libro-sombra.der{left:50%;background:linear-gradient(90deg,rgba(40,25,10,.45),rgba(40,25,10,.08) 35%,rgba(40,25,10,0) 70%)}
+.libro-sombra.izq{left:0;background:linear-gradient(270deg,rgba(40,25,10,.45),rgba(40,25,10,.08) 35%,rgba(40,25,10,0) 70%)}
+
+/* Hoja que se pasa: tiras encadenadas que se curvan (pliegue y perspectiva). */
+.libro-hoja{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.libro-tira{position:absolute;top:0;height:100%;transform-style:preserve-3d}
+.libro-cara{position:absolute;inset:0;background-repeat:no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.libro-cara.dorso{transform:rotateY(180deg)}
+.libro-cara::after{content:'';position:absolute;inset:0;background:rgba(40,25,10,var(--sh,0))}
+
+/* Zona invisible sobre la flecha «Siguiente página» dibujada en cada imagen (coordenadas en %). */
+.libro-siguiente{
+  position:absolute;left:var(--hx);top:var(--hy);width:var(--hw);height:var(--hh);
+  border-radius:40px;cursor:pointer;background:transparent;transition:box-shadow .25s ease,background .25s ease;z-index:3
+}
+.libro-siguiente:hover,.libro-siguiente:focus-visible{background:radial-gradient(closest-side,rgba(255,214,120,.16),rgba(255,214,120,0));box-shadow:0 0 22px 6px rgba(255,200,90,.22)}
+.libro-siguiente:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
+.libro.is-turning .libro-siguiente{visibility:hidden}
+
+/* Controles discretos fuera del libro */
+.libro-cerrar{position:absolute;top:-18px;right:-18px;width:44px;height:44px;border-radius:50%;background:rgba(253,241,220,.95);color:#3a2b20;font-size:22px;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:5}
+.libro-pie{display:flex;align-items:center;justify-content:center;gap:16px;min-height:44px;width:var(--bw);position:relative;opacity:0;transition:opacity .45s ease .15s}
+.libro.is-in .libro-pie{opacity:1}
+.libro-anterior{position:absolute;left:0;height:40px;padding:0 16px;border-radius:999px;background:rgba(253,241,220,.92);color:#3a2b20;font-size:16px;font-weight:700}
+.libro-anterior[disabled]{opacity:.35;cursor:default}
+.libro-progreso{margin:0;font-size:17px;font-weight:700;letter-spacing:.04em;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.libro-volver{height:40px;padding:0 20px;border-radius:999px;background:#f4a3b8 url(assets/paper.webp);background-blend-mode:multiply;color:#3a2b20;font-size:16px;font-weight:700;box-shadow:0 3px 0 rgba(176,78,104,.35)}
+.libro button:focus-visible{outline:3px solid #ffd36b;outline-offset:3px}
+.libro-ayuda{position:absolute;right:0;font-size:13px;opacity:.75;margin:0}
+
+/* Una sola página (móvil vertical) */
+.libro.is-single .libro-page.izq{width:100%;background-size:200% 100%}
+.libro.is-single .libro-page.der,.libro.is-single .libro-sombra{display:none}
+.libro-giro{position:absolute;inset:0;background-repeat:no-repeat;background-size:200% 100%;transform-origin:0 50%;backface-visibility:hidden}
+.libro-giro::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,25,10,0) 40%,rgba(40,25,10,var(--sh,0)))}
+@media (max-width:600px){.libro-ayuda{display:none}.libro-cerrar{top:-52px;right:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .libro-stage,.libro.is-in .libro-stage{transform:none}
+  .libro::backdrop{transition:none}
+}

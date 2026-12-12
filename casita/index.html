@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La casita de las emociones</title>
+<meta name="claude:search" content="An immersive 360-degree illustrated storybook house for young children and their families, shown as a hand-painted panorama with the same fisheye view as the original ThingLink tour. Drag to look around a round wooden room with a ribbed dome and five arched corners labelled in Spanish (cuentos, colores, teatro, movimiento, calma) with friendly monster characters; hover or tap a corner to open it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, gentle, for 3–6 year olds and their families
+   IDEA a pop-up storybook house you stand inside
+   PICTURE the 360° room itself fills the whole screen
+   COLOUR honey wood, cream planks, ink brown; corner colours shared, never one per emotion
+   TYPE Baloo 2, rounded and friendly; LAYOUT full-bleed viewer, controls float on paper pills */
+html,body{margin:0;height:100%;background:#f3e4c8;color-scheme:light}
+#casita{position:fixed;inset:0}
+.nogl{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:18px/1.5 "Baloo 2",system-ui,sans-serif;color:#4e2a17}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="casita"></div>
+<script type="module">
+import { createCasita } from './src/casita.js';
+const el = document.getElementById('casita');
+try {
+  const casita = await createCasita(el, {
+    // Hook for the future educational activities: return false to suppress
+    // the built-in placeholder panel and open your own interface instead.
+    onSelect(corner) { console.log('[casita] rincón seleccionado:', corner.id); },
+  });
+  window.casita = casita;
+  import('./src/salir.js').then(({ mountSalir }) => mountSalir(el, casita, '../juegos.html')).catch(console.error);
+  document.title = 'La casita de las emociones';
+  window.__casitaReady = true;
+} catch (err) {
+  console.error(err);
+  el.innerHTML = '<div class="nogl">No se ha podido cargar la casita en este navegador.<br>Prueba con una versión reciente de Chrome, Safari, Edge o Firefox.</div>';
+}
+</script>
+</body>
+</html>

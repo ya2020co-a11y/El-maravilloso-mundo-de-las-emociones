@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="Recursos: cuentos y materiales sobre las emociones para familias con niños de 3 a 6 años.">
+ <title>Recursos · La casita de las emociones</title>
+ <meta name="claude:search" content="Página Recursos de un sitio infantil sobre emociones: una ilustración en acuarela de un gran árbol con una escalera de caracol llena de libros, niños que suben hacia una casita en la copa y un monstruo de colores con un corazón. La ilustración apaisada se muestra entera como portada; su tira de papel con Inicio, Explorar, Juegos, Familias y Recursos funciona como barra de navegación.">
+ <link rel="preload" href="assets/juegos/Andika-Regular.ttf" as="font" type="font/ttf" crossorigin>
+ <link rel="preload" href="assets/recursos/portada.jpeg" as="image">
+ <link rel="icon" href="assets/explorar/nav-recursos.webp" type="image/webp">
+ <link rel="stylesheet" href="recursos.css">
+ <link rel="stylesheet" href="recursos-guia.css">
+</head>
+<body>
+ <div class="recursos" data-estado="intro">
+  <main>
+   <h1 class="sr-only">Recursos</h1>
+   <figure class="portada">
+    <div class="portada-fondo" aria-hidden="true"></div>
+    <div class="portada-marco">
+     <img class="portada-img" src="assets/recursos/portada.jpeg" width="1344" height="756" fetchpriority="high" alt="Ilustración en acuarela: un gran árbol en un prado con una escalera de caracol de madera que sube alrededor del tronco hasta una casita en la copa. En los huecos del árbol y en los escalones hay libros; dos niños suben por la escalera, una niña lee sentada en un cojín sobre una roca y el monstruo de colores, con un corazón, espera al pie de la escalera.">
+     <!-- Guía: la niña que lee en la roca habla con un bocadillo de papel (estados intro y explanation). -->
+     <div class="guia" id="guia" aria-live="polite">
+      <svg class="guia-forma" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+       <defs>
+        <filter id="papel" x="-5%" y="-5%" width="110%" height="110%">
+         <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7" result="ruido"/>
+         <feColorMatrix in="ruido" type="matrix" values="0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .32  0 0 0 .09 0" result="grano"/>
+         <feComposite in="grano" in2="SourceGraphic" operator="in" result="granoDentro"/>
+         <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="granoDentro"/></feMerge>
+        </filter>
+       </defs>
+       <path class="guia-papel" filter="url(#papel)" d="M24 30 C40 10 92 6 150 7 C214 5 300 4 352 11 C384 15 396 36 394 70 C397 112 396 160 390 196 C386 224 362 234 322 233 C250 236 170 234 96 235 C52 236 22 232 12 206 C4 170 6 118 7 78 C7 52 12 40 24 30 Z"/>
+      </svg>
+      <svg class="guia-cola" viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+       <path class="guia-cola-papel" filter="url(#papel)" d="M22 0 C26 12 18 28 4 38 C24 34 42 20 54 0 Z"/>
+       <path class="guia-cola-trazo" d="M22 0 C26 12 18 28 4 38 C24 34 42 20 54 0"/>
+      </svg>
+      <img class="guia-estrella" src="assets/explorar/guia-estrella.webp" alt="" width="160" height="160">
+
+      <div class="guia-paso" data-paso="intro">
+       <blockquote class="guia-cita">
+        <p>«Los libros son espejos, ventanas y puertas correderas de cristal.»</p>
+        <footer>— Rudine Sims Bishop, 1990</footer>
+       </blockquote>
+       <div class="guia-acciones">
+        <button class="guia-saltar" type="button" data-ir="library">Saltar introducción</button>
+        <button class="guia-boton guia-siguiente" type="button" data-ir="explanation">Siguiente <span aria-hidden="true">→</span></button>
+       </div>
+      </div>
+
+      <div class="guia-paso" data-paso="explanation" hidden>
+       <p class="guia-texto">A través de los cuentos, los niños descubren quiénes son, aprenden a comprender lo que sienten y se acercan a las emociones de los demás.</p>
+       <button class="guia-boton guia-invitar" type="button" data-ir="library"><img src="assets/explorar/nav-recursos.webp" alt="" width="44" height="34"><span>Busquemos un cuento para leer juntos</span></button>
+       <button class="guia-volver" type="button" data-ir="intro"><span aria-hidden="true">←</span> Volver</button>
+      </div>
+     </div>
+     <header class="header">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menú <span aria-hidden="true">☰</span></button>
+      <nav class="navigation" id="navigation" aria-label="Navegación principal">
+       <a class="nav-item" href="index.html"><img src="assets/explorar/nav-inicio.webp" alt="" width="44" height="38"><span>Inicio</span></a>
+       <a class="nav-item" href="explorar.html"><img src="assets/familias/nav-explorar.webp" alt="" width="46" height="40"><span>Explorar</span></a>
+       <a class="nav-item" href="juegos.html"><img src="assets/explorar/nav-juegos.webp" alt="" width="46" height="32"><span>Juegos</span></a>
+       <a class="nav-item" href="familias.html"><img src="assets/explorar/nav-familias.webp" alt="" width="44" height="35"><span>Familias</span></a>
+       <a class="nav-item selected" href="recursos.html" aria-current="page"><img src="assets/explorar/nav-recursos.webp" alt="" width="44" height="34"><span>Recursos</span></a>
+      </nav>
+     </header>
+    </div>
+   </figure>
+
+   <!-- Biblioteca de cuentos: visible siempre bajo la portada, con filtros por edad, objetivo educativo y emociones. -->
+   <section class="biblioteca visible" id="biblioteca" aria-labelledby="biblioteca-titulo">
+    <!-- Monstruos de colores decorativos en los márgenes (no tapan texto; se ocultan donde no hay hueco). -->
+    <div class="biblio-deco" aria-hidden="true">
+     <img class="m m-alegria" src="recursos/monstruos/alegria.webp" alt="" width="296" height="320" loading="lazy">
+     <img class="m m-calma" src="recursos/monstruos/calma.webp" alt="" width="269" height="320" loading="lazy">
+     <img class="m m-tristeza" src="recursos/monstruos/tristeza.webp" alt="" width="297" height="320" loading="lazy">
+     <img class="m m-miedo" src="recursos/monstruos/miedo.webp" alt="" width="280" height="320" loading="lazy">
+     <img class="m m-sorpresa" src="recursos/monstruos/sorpresa.webp" alt="" width="286" height="320" loading="lazy">
+     <img class="m m-verguenza" src="recursos/monstruos/verguenza.webp" alt="" width="240" height="320" loading="lazy">
+     <img class="m m-enfado" src="recursos/monstruos/enfado.webp" alt="" width="284" height="320" loading="lazy">
+     <img class="m m-ilusion" src="recursos/monstruos/ilusion.webp" alt="" width="283" height="320" loading="lazy">
+     <img class="m m-orgullo" src="recursos/monstruos/orgullo.webp" alt="" width="259" height="320" loading="lazy">
+     <img class="m m-preocupacion" src="recursos/monstruos/preocupacion.webp" alt="" width="292" height="320" loading="lazy">
+    </div>
+    <div class="biblioteca-cabecera">
+     <h2 id="biblioteca-titulo" tabindex="-1">Encuentra vuestro próximo cuento</h2>
+     <p class="biblioteca-sub">Pequeñas historias para grandes emociones.</p>
+    </div>
+
+    <div class="filtros" role="group" aria-label="Filtros de cuentos">
+     <fieldset class="filtro" data-grupo="edad"><legend>Edad</legend><div class="chips"></div></fieldset>
+     <fieldset class="filtro" data-grupo="objetivos"><legend>Objetivo educativo</legend><div class="chips"></div></fieldset>
+     <fieldset class="filtro" data-grupo="emociones"><legend>Emociones</legend><div class="chips"></div></fieldset>
+     <div class="filtros-pie">
+      <p class="resultado" id="resultado" aria-live="polite"></p>
+      <button class="quitar" type="button" id="quitar" hidden>Limpiar filtros</button>
+     </div>
+    </div>
+
+    <ul class="libros" id="libros"></ul>
+    <p class="sin-libros" id="cargando">Cargando cuentos…</p>
+    <p class="sin-libros" id="sin-libros" hidden>No hay cuentos con esta combinación. Prueba a quitar algún filtro.</p>
+
+    <!-- Tarjeta para recomendar cuentos: se coloca al final de la lista. Las recomendaciones se comparten en un panel de Padlet. -->
+    <template id="tarjeta-sugerencia">
+     <li class="libro-sugerencia" id="sugerencia">
+      <div class="sug-portada" aria-hidden="true"><img src="recursos/monstruos/ilusion.webp" alt="" width="283" height="320"></div>
+      <div class="sug-cuerpo">
+       <h3>¡Los buenos cuentos se comparten!</h3>
+       <p>¿Habéis leído algún cuento especial sobre las emociones? Comparte vuestra experiencia y descubre las recomendaciones de otras familias.</p>
+       <a class="guia-boton sug-abrir" href="https://padlet.com/ya2020co/pequenas-lecturas-grandes-emociones-s126ba150gio0q5e0ka4?lang=es" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📖</span> Recomendar un cuento<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+       <a class="sug-enlace" href="https://padlet.com/ya2020co/pequenas-lecturas-grandes-emociones-s126ba150gio0q5e0ka4?lang=es" target="_blank" rel="noopener noreferrer">Descubrir las recomendaciones <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+       <p class="sug-aviso"><strong>Importante:</strong> no compartáis datos personales ni fotos de los niños. Las recomendaciones revisadas serán visibles para otras familias que visiten el panel.</p>
+       <p class="sug-pie">Un pequeño espacio para crecer juntos en familia.</p>
+      </div>
+     </li>
+    </template>
+
+    <p class="biblioteca-reiniciar"><button type="button" class="guia-volver" data-ir="intro">Volver a la introducción</button></p>
+   </section>
+  </main>
+ </div>
+ <script src="menu.js"></script>
+ <script src="recursos-guia.js"></script>
+</body>
+</html>

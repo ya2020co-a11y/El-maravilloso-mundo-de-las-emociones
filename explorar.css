@@ -1,0 +1,191 @@
+/* Página Explorar. Medidas en píxeles de la referencia (1659 × 948) convertidas con --u. */
+@font-face{font-family:Andika;src:url(assets/juegos/Andika-Regular.ttf);font-display:swap}
+@font-face{font-family:Andika;src:url(assets/juegos/Andika-Bold.ttf);font-weight:700;font-display:swap}
+
+:root{
+  --ink:#2f2622;
+  --paper:#fdf1dc;
+  --pink:#ef6f93;
+  --font:Andika,"Comic Sans MS",cursive;
+  --ref-w:1659;
+  --gw:100cqw;            /* ancho del jardín */
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#a9cc78;color:var(--ink);font-family:var(--font)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #65428b;outline-offset:4px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.explorar{container-type:inline-size;position:relative}
+.explorar,.garden{--u:calc(var(--gw) / var(--ref-w))}
+
+/* Jardín */
+.garden-scroll{display:block}
+.garden{position:relative;width:var(--gw);aspect-ratio:1659/948;overflow:clip}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+[style*="--x"]{position:absolute;left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u))}
+
+/* Navegación sobre el papel rasgado (el papel forma parte de la ilustración) */
+.header{position:absolute;inset:0 0 auto 0;height:calc(80 * var(--u));z-index:5}
+.menu-button{display:none}
+.navigation{position:relative;height:100%}
+.nav-item{
+  position:absolute;
+  left:calc(var(--nx) * var(--u));
+  top:calc(var(--iy) * var(--u));
+  display:flex;align-items:flex-start;
+  gap:calc(9 * var(--u));
+  white-space:nowrap;
+  font-size:calc(var(--fs, 26.6) * var(--u));
+  font-weight:400;
+  -webkit-text-stroke:calc(.7 * var(--u)) currentColor;
+  line-height:1;
+  color:var(--ink);
+  letter-spacing:.005em
+}
+.nav-item img{display:block;width:auto;height:calc(var(--ih, 36) * var(--u));pointer-events:none}
+.nav-item span{position:relative;padding-top:calc(var(--ty, 9) * var(--u))}
+.nav-item:nth-child(1){--ih:38;--ty:9}
+.nav-item:nth-child(2){--ih:36;--ty:7}
+.nav-item:nth-child(3){--ih:32;--ty:3}
+.nav-item:nth-child(4){--ih:35;--ty:6}
+.nav-item:nth-child(5){--ih:34;--ty:5}
+.nav-item.selected:before{ /* trazo rosa bajo el libro */
+  content:'';position:absolute;left:calc(-13 * var(--u));top:calc(32 * var(--u));
+  width:calc(67 * var(--u));height:calc(15 * var(--u));
+  background:url(assets/explorar/nav-trazo-icono.webp) center/100% 100% no-repeat;z-index:-1
+}
+.nav-item.selected span:after{ /* subrayado rosa del texto */
+  content:'';position:absolute;left:calc(-7 * var(--u));top:calc(41 * var(--u));
+  width:calc(122 * var(--u));height:calc(17 * var(--u));
+  background:url(assets/explorar/nav-subrayado.webp) center/100% 100% no-repeat
+}
+.nav-item:hover span{color:#000}
+.nav-item:hover img{transform:translateY(-1px)}
+
+/* Monstruos */
+.monster{position:absolute;inset:0;pointer-events:none}
+.monster .body{display:block;transform-origin:50% 100%;z-index:1}
+.monster .body img{display:block;width:100%;height:100%;transform-origin:50% 100%}
+.monster .hill{z-index:2;pointer-events:none}
+.monster .decor{z-index:3;transform-origin:50% 50%}
+.monster .fx{z-index:3;pointer-events:none}
+.monster .fx i{position:absolute;opacity:0}
+.monster-hit{z-index:4;pointer-events:auto;cursor:pointer;border-radius:40% 40% 12% 12%}
+.monster-hit:focus-visible{outline-offset:2px}
+
+/* — Alegría: salta de alegría, se balancea y suelta destellos — */
+.is-near[data-emotion="alegria"] .body{animation:alegria-hop .9s ease-in-out infinite}
+@keyframes alegria-hop{
+  0%,100%{transform:none}
+  20%{transform:translateY(3%) scale(1.03,.95)}
+  45%{transform:rotate(-3deg) scale(1.02)}
+  70%{transform:rotate(3deg) scale(1.02)}
+}
+[data-emotion="alegria"] .fx i{width:calc(34 * var(--u));aspect-ratio:1;background:#ffd84a;clip-path:polygon(50% 0,61% 36%,100% 38%,68% 60%,80% 100%,50% 76%,20% 100%,32% 60%,0 38%,39% 36%);filter:drop-shadow(0 0 2px #fff6b0)}
+[data-emotion="alegria"] .fx i:nth-child(1){left:-6%;top:2%}
+[data-emotion="alegria"] .fx i:nth-child(2){left:92%;top:-6%}
+[data-emotion="alegria"] .fx i:nth-child(3){left:20%;top:-12%}
+[data-emotion="alegria"] .fx i:nth-child(4){left:70%;top:26%}
+[data-emotion="alegria"] .fx i:nth-child(5){left:2%;top:40%}
+.is-near[data-emotion="alegria"] .fx i{animation:sparkle 1.2s ease-out infinite}
+.is-near[data-emotion="alegria"] .fx i:nth-child(2n){animation-delay:.3s}
+.is-near[data-emotion="alegria"] .fx i:nth-child(3n){animation-delay:.6s}
+@keyframes sparkle{0%{opacity:0;transform:scale(.2) rotate(0)}30%{opacity:1;transform:scale(1.1) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(90deg) translateY(-30%)}}
+
+/* — Enfado: tiembla de rabia, se pone rojo, saltan los rayos y echa humo — */
+.is-near[data-emotion="enfado"] .body{animation:enfado-shake .14s linear infinite,enfado-puff 1.2s ease-in-out infinite}
+.is-near[data-emotion="enfado"] .body img{animation:enfado-heat 1.2s ease-in-out infinite}
+@keyframes enfado-shake{0%,100%{translate:0 0}25%{translate:-1.2% 0}75%{translate:1.2% 0}}
+@keyframes enfado-puff{0%,100%{transform:scale(1)}50%{transform:scale(1.05,1.03)}}
+@keyframes enfado-heat{0%,100%{filter:none}50%{filter:saturate(1.35) brightness(.96) drop-shadow(0 0 calc(8 * var(--u)) rgba(255,70,40,.75))}}
+.is-near[data-emotion="enfado"] .decor{animation:bolt .5s steps(2) infinite}
+.is-near[data-emotion="enfado"] .decor.enfado-rayo-d{animation-delay:.25s}
+@keyframes bolt{0%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(-8deg);filter:brightness(1.15)}}
+[data-emotion="enfado"] .fx i{width:calc(30 * var(--u));aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff,#e9e2da 60%,rgba(233,226,218,0) 72%)}
+[data-emotion="enfado"] .fx i:nth-child(1){left:22%;top:6%}
+[data-emotion="enfado"] .fx i:nth-child(2){left:66%;top:2%}
+[data-emotion="enfado"] .fx i:nth-child(3){left:26%;top:4%}
+[data-emotion="enfado"] .fx i:nth-child(4){left:62%;top:0}
+[data-emotion="enfado"] .fx i:nth-child(5){display:none}
+.is-near[data-emotion="enfado"] .fx i{animation:steam 1s ease-out infinite}
+.is-near[data-emotion="enfado"] .fx i:nth-child(n+3){animation-delay:.5s}
+@keyframes steam{0%{opacity:0;transform:translateY(0) scale(.4)}25%{opacity:.95}100%{opacity:0;transform:translateY(-120%) scale(1.3)}}
+
+/* — Miedo: tirita, se esconde detrás de la colina y vuelve a asomarse — */
+.is-near[data-emotion="miedo"] .body{animation:miedo-hide 2.4s ease-in-out infinite}
+.is-near[data-emotion="miedo"] .body img{animation:miedo-shiver .09s linear infinite}
+@keyframes miedo-hide{0%,100%{transform:none}35%,60%{transform:translateY(8%)}75%{transform:translateY(-1%)}}
+@keyframes miedo-shiver{0%,100%{translate:0 0;rotate:0deg}25%{translate:-.8% 0;rotate:-.8deg}75%{translate:.8% 0;rotate:.8deg}}
+.is-near[data-emotion="miedo"] .miedo-temblor-i,.is-near[data-emotion="miedo"] .miedo-temblor-d{animation:quiver .18s linear infinite}
+.is-near[data-emotion="miedo"] .miedo-rayitas{animation:alarm .6s ease-in-out infinite}
+@keyframes quiver{0%,100%{translate:0 0}50%{translate:12% -2%}}
+@keyframes alarm{0%,100%{transform:none}50%{transform:translateY(-12%) scale(1.15)}}
+
+/* — Sorpresa: da un brinco de sorpresa, crece y salen exclamaciones — */
+.is-near[data-emotion="sorpresa"] .body{animation:sorpresa-pop 1.3s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes sorpresa-pop{0%,100%{transform:scale(1)}15%{transform:scale(1.16,1.2)}30%{transform:scale(1.06,1.08)}55%{transform:scale(1.1)}}
+.is-near[data-emotion="sorpresa"] .decor{animation:marks 1.3s ease-out infinite;transform-origin:100% 80%}
+@keyframes marks{0%,100%{transform:none}15%{transform:translate(-18%,-10%) scale(1.25)}40%{transform:translate(-8%,-4%) scale(1.1)}}
+[data-emotion="sorpresa"] .fx i{width:calc(10 * var(--u));height:calc(30 * var(--u));border-radius:40% 40% 30% 30%;background:#f7b733;border:calc(2.5 * var(--u)) solid #2f2622}
+[data-emotion="sorpresa"] .fx i:after{content:'';position:absolute;left:0;right:0;bottom:calc(-14 * var(--u));height:calc(9 * var(--u));border-radius:50%;background:#f7b733;border:inherit}
+[data-emotion="sorpresa"] .fx i:nth-child(1){left:104%;top:-4%;rotate:22deg}
+[data-emotion="sorpresa"] .fx i:nth-child(2){left:44%;top:-26%}
+[data-emotion="sorpresa"] .fx i:nth-child(n+3){display:none}
+.is-near[data-emotion="sorpresa"] .fx i{animation:bang 1.3s ease-out infinite}
+@keyframes bang{0%{opacity:0;transform:scale(.3)}15%{opacity:1;transform:scale(1.15)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-20%)}}
+
+/* — Tristeza: se encoge, inclina la cabeza y caen lágrimas — */
+.is-near[data-emotion="tristeza"] .body{animation:tristeza-sigh 2.6s ease-in-out infinite}
+.is-near[data-emotion="tristeza"] .body img{animation:tristeza-gray 2.6s ease-in-out infinite}
+@keyframes tristeza-sigh{0%,100%{transform:none}45%,70%{transform:translateY(6%) rotate(-3deg) scale(1.02,.97)}}
+@keyframes tristeza-gray{0%,100%{filter:none}50%{filter:saturate(.75) brightness(.95)}}
+[data-emotion="tristeza"] .fx i{width:calc(9 * var(--u));height:calc(13 * var(--u));background:#8fc6f2;border:calc(1.5 * var(--u)) solid #4d8ccc;border-radius:50% 50% 50% 50% / 62% 62% 40% 40%}
+[data-emotion="tristeza"] .fx i:nth-child(1){left:24%;top:40%}
+[data-emotion="tristeza"] .fx i:nth-child(2){left:62%;top:38%}
+[data-emotion="tristeza"] .fx i:nth-child(3){left:26%;top:40%}
+[data-emotion="tristeza"] .fx i:nth-child(4){left:60%;top:38%}
+[data-emotion="tristeza"] .fx i:nth-child(5){display:none}
+.is-near[data-emotion="tristeza"] .fx i{animation:tear 1.6s ease-in infinite}
+.is-near[data-emotion="tristeza"] .fx i:nth-child(n+3){animation-delay:.8s}
+@keyframes tear{0%{opacity:0;transform:translateY(0) scale(.5)}15%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(420%)}}
+
+/* — Calma: respira despacio y suben ondas y hojitas suaves — */
+.is-near[data-emotion="calma"] .body{animation:calma-breathe 3.2s ease-in-out infinite}
+.is-near[data-emotion="calma"] .body img{animation:calma-glow 3.2s ease-in-out infinite}
+@keyframes calma-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045,1.06)}}
+@keyframes calma-glow{0%,100%{filter:none}50%{filter:drop-shadow(0 0 calc(10 * var(--u)) rgba(255,253,200,.9))}}
+.is-near[data-emotion="calma"] .decor{animation:waves 3.2s ease-in-out infinite}
+@keyframes waves{0%,100%{transform:none;opacity:1}50%{transform:translate(-10%,-14%);opacity:.6}}
+[data-emotion="calma"] .fx i{width:calc(16 * var(--u));height:calc(10 * var(--u));border-radius:0 80% 0 80%;background:#cfe98f;border:calc(1.5 * var(--u)) solid #7ea84f}
+[data-emotion="calma"] .fx i:nth-child(1){left:-4%;top:30%}
+[data-emotion="calma"] .fx i:nth-child(2){left:96%;top:22%}
+[data-emotion="calma"] .fx i:nth-child(3){left:86%;top:52%}
+[data-emotion="calma"] .fx i:nth-child(4){left:8%;top:6%}
+[data-emotion="calma"] .fx i:nth-child(5){left:50%;top:-10%}
+.is-near[data-emotion="calma"] .fx i{animation:float-leaf 3.2s ease-in-out infinite}
+.is-near[data-emotion="calma"] .fx i:nth-child(2n){animation-delay:1.1s}
+.is-near[data-emotion="calma"] .fx i:nth-child(3n){animation-delay:2.1s}
+@keyframes float-leaf{0%{opacity:0;transform:translate(0,30%) rotate(0)}30%{opacity:.95}100%{opacity:0;transform:translate(60%,-160%) rotate(160deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  .monster *{animation:none!important}
+  .is-near .body img{filter:drop-shadow(0 0 calc(8 * var(--u)) rgba(255,255,255,.9))}
+}
+
+/* Adaptación inferida: no hay referencia móvil. El jardín conserva su composición y se recorre deslizando. */
+@media (max-width:900px){
+  .explorar{--gw:max(960px, calc(100svh * 1659 / 948))}
+  .garden-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+  .header{position:absolute;inset:0 0 auto auto;height:auto;width:auto;padding:10px 12px;display:flex;flex-direction:column;align-items:flex-end;z-index:6}
+  .menu-button{display:flex;gap:6px;align-items:center;background:#f8b4c1;padding:8px 14px;border-radius:8px;font-size:18px;font-weight:700;box-shadow:0 2px 6px rgba(80,60,30,.2)}
+  .navigation{display:none;flex-direction:column;align-items:stretch;height:auto;padding:10px 8px;gap:2px;margin-top:10px;background:var(--paper);border-radius:14px;box-shadow:0 6px 16px rgba(80,60,30,.22);min-width:200px}
+  .navigation.open{display:flex}
+  .nav-item{position:relative;left:auto;top:auto;font-size:19px;gap:10px;align-items:center;padding:8px 10px}
+  .nav-item img{height:26px}
+  .nav-item span{padding-top:0}
+  .nav-item.selected:before{display:none}
+  .nav-item.selected span:after{left:-4px;top:auto;bottom:-12px;width:calc(100% + 8px);height:12px}
+}

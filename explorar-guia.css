@@ -1,0 +1,81 @@
+/* Guía de Explorar: bocadillo de bienvenida, halos con estrellas y etiquetas de papel.
+   Todo son capas nuevas; no se toca ningún estilo, transform ni animation de los monstruos. */
+.guia-halos,.guia-estrellas,.guia-etiquetas{position:absolute;inset:0;pointer-events:none}
+.guia-halos{z-index:0}          /* detrás de los monstruos (sus capas van de 1 a 4) */
+.guia-estrellas{z-index:3}      /* delante del dibujo, debajo de las zonas de clic */
+.guia-etiquetas{z-index:5}
+
+/* Bocadillo del monstruo de la alegría */
+.guia-bocadillo{
+  position:absolute;z-index:6;pointer-events:none;
+  left:calc(4 * var(--u));top:calc(306 * var(--u));
+  width:calc(436 * var(--u));height:calc(366 * var(--u));
+  background:url(assets/explorar/guia-bocadillo.webp) center/100% 100% no-repeat;
+  transform-origin:88% 96%;
+  opacity:0;transform:scale(.86) rotate(-2deg);
+  transition:opacity .6s ease,transform .6s cubic-bezier(.3,1.4,.5,1)
+}
+.guia-bocadillo.is-visible{opacity:1;transform:none}
+.guia-bocadillo.is-leaving{opacity:0;transform:scale(.94) translateY(calc(6 * var(--u)));transition:opacity .7s ease,transform .7s ease}
+.guia-texto{
+  position:absolute;left:10%;right:10%;top:10%;bottom:26%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(5 * var(--u));
+  text-align:center;color:var(--ink);pointer-events:auto
+}
+.guia-texto h2{margin:0;font-size:calc(21.5 * var(--u));line-height:1.1;font-weight:700}
+.guia-texto p{margin:0;font-size:calc(16.5 * var(--u));line-height:1.28;text-wrap:balance}
+.guia-vamos{
+  margin-top:calc(6 * var(--u));
+  padding:calc(9 * var(--u)) calc(26 * var(--u)) calc(12 * var(--u));
+  font-size:calc(18 * var(--u));font-weight:700;white-space:nowrap;color:var(--ink);
+  background:#f4a3b8 url(assets/paper.webp);background-blend-mode:multiply;
+  border-radius:46% 52% 44% 50% / 62% 56% 64% 58%;
+  box-shadow:0 calc(3 * var(--u)) 0 rgba(176,78,104,.35),inset 0 0 0 calc(2 * var(--u)) rgba(255,255,255,.35);
+  transition:transform .2s ease
+}
+.guia-vamos:hover{transform:translateY(-1px) scale(1.03)}
+.guia-vamos:active{transform:scale(.97)}
+
+/* Halo dorado y estrellas (una sola vuelta) */
+.guia-halo{
+  border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,244,170,1),rgba(255,226,110,.92) 48%,rgba(255,214,92,.45) 74%,rgba(255,214,92,0));mix-blend-mode:screen;
+  filter:blur(calc(3 * var(--u)));
+  opacity:0;transform:scale(1.25);
+  animation:guia-halo 2.6s ease-in-out forwards
+}
+@keyframes guia-halo{0%{opacity:0;transform:scale(1.3)}30%{opacity:1;transform:scale(1.85)}70%{opacity:.9;transform:scale(1.8)}100%{opacity:0;transform:scale(1.9)}}
+.guia-estrella{
+  position:absolute;
+  left:calc(var(--sx) * var(--u));top:calc(var(--sy) * var(--u));
+  width:calc(var(--ss) * var(--u));height:auto;
+  opacity:0;
+  animation:guia-estrella 2.2s ease-out forwards;animation-delay:var(--sd,0s)
+}
+@keyframes guia-estrella{0%{opacity:0;transform:scale(.2) rotate(-40deg)}25%{opacity:1;transform:scale(1.1) rotate(8deg)}45%{transform:scale(.95) rotate(0)}75%{opacity:1}100%{opacity:0;transform:scale(.8) rotate(12deg) translateY(-30%)}}
+
+/* Etiquetas de papel amarillo: aparecen al pulsar «¡Vamos a explorar!» (papel y texto juntos),
+   no se mueven con el monstruo y se quedan hasta salir de la página */
+.guia-etiqueta{
+  position:absolute;
+  left:calc(var(--lx) * var(--u));top:calc(var(--ly) * var(--u));
+  padding:calc(8 * var(--u)) calc(20 * var(--u)) calc(10 * var(--u));
+  font-size:calc(20 * var(--u));line-height:1.18;font-weight:700;text-align:center;white-space:nowrap;
+  color:#3b2b17;
+  background:url(assets/explorar/guia-etiqueta.webp) center/100% 100% no-repeat;
+  opacity:0;visibility:hidden;
+  transform:translate(-50%,-100%) rotate(var(--lr,-1.5deg))
+}
+.guia-etiqueta[data-for="sorpresa"]{--lr:1.5deg}
+.guia-etiqueta[data-for="miedo"]{--lr:-2deg}
+.guia-etiqueta[data-for="enfado"]{--lr:1deg}
+.guia-etiqueta.is-shown{visibility:visible;animation:guia-etiqueta .55s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes guia-etiqueta{from{opacity:0;transform:translate(-50%,-100%) translateY(calc(8 * var(--u))) scale(.92) rotate(var(--lr,-1.5deg))}to{opacity:1;transform:translate(-50%,-100%) rotate(var(--lr,-1.5deg))}}
+
+@media (prefers-reduced-motion:reduce){
+  .guia-bocadillo,.guia-bocadillo.is-leaving{transition:opacity .3s ease}
+  .guia-etiqueta.is-shown{animation:none;opacity:1}
+  .guia-halo{animation:guia-fade 2.4s ease-in-out forwards;transform:scale(1.55)}
+  .guia-estrella{animation:guia-fade 2.2s ease-in-out forwards}
+  @keyframes guia-fade{0%,100%{opacity:0}30%,70%{opacity:1}}
+}

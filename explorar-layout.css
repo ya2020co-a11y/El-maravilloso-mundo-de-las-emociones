@@ -1,0 +1,32 @@
+/* Explorar: el jardín ocupa toda la ventana. explorar-layout.js calcula una sola escala (--gw / --u)
+   que comparten fondo, monstruos, colinas delanteras, zonas de clic, etiquetas y bocadillo.
+   Sin JavaScript se mantiene el comportamiento anterior de explorar.css. */
+.explorar.is-fit,.explorar.is-pan{height:var(--vh);overflow:hidden}
+
+/* Relleno de los bordes cuando la ventana es más ancha que la ilustración: la misma escena, desenfocada. */
+.explorar.is-fit::before{
+  content:'';position:absolute;inset:-60px;z-index:0;pointer-events:none;
+  background:url(assets/explorar/jardin.webp) center/cover no-repeat;
+  filter:blur(28px) saturate(1.05) brightness(.97)
+}
+
+/* Escritorio: la escena cubre la ventana; se recorta solo lo que no tiene monstruos ni navegación. */
+.explorar.is-fit .garden-scroll{position:absolute;inset:0;overflow:hidden;z-index:1}
+.explorar.is-fit .garden{position:absolute;left:var(--ox);top:var(--oy)}
+.explorar.is-fit .header{left:0;right:0;width:auto;top:var(--oy)}
+.explorar.is-fit .navigation{transform:translateX(var(--navx))}
+
+/* Tableta vertical y móvil: la escena llena el alto y se recorre de lado. */
+.explorar.is-pan .garden-scroll{height:var(--vh);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin}
+.explorar.is-pan .header{position:absolute;inset:0 0 auto auto;height:auto;width:auto;padding:10px 12px;display:flex;flex-direction:column;align-items:flex-end;z-index:6}
+.explorar.is-pan .menu-button{display:flex;gap:6px;align-items:center;background:#f8b4c1;padding:8px 14px;border-radius:8px;font-size:18px;font-weight:700;box-shadow:0 2px 6px rgba(80,60,30,.2)}
+.explorar.is-pan .navigation{display:none;flex-direction:column;align-items:stretch;height:auto;padding:10px 8px;gap:2px;margin-top:10px;background:var(--paper);border-radius:14px;box-shadow:0 6px 16px rgba(80,60,30,.22);min-width:200px;transform:none}
+.explorar.is-pan .navigation.open{display:flex}
+.explorar.is-pan .nav-item{position:relative;left:auto;top:auto;font-size:19px;gap:10px;align-items:center;padding:8px 10px}
+.explorar.is-pan .nav-item img{height:26px}
+.explorar.is-pan .nav-item span{padding-top:0}
+.explorar.is-pan .nav-item.selected:before{display:none}
+.explorar.is-pan .nav-item.selected span:after{left:-4px;top:auto;bottom:-12px;width:calc(100% + 8px);height:12px}
+.explorar.is-fit .garden-scroll{overflow:clip}
+/* Si la ventana recorta el borde izquierdo de la escena, el bocadillo se mantiene dentro de la pantalla. */
+.explorar.is-fit .guia-bocadillo{left:max(calc(4 * var(--u)), calc(-1 * var(--ox) + 10px))}

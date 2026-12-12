@@ -1,0 +1,233 @@
+/* Página Juegos. Medidas en píxeles de la referencia (1187 × 1326) convertidas con --u. */
+@font-face{font-family:Andika;src:url(assets/juegos/Andika-Regular.ttf);font-display:swap}
+@font-face{font-family:Andika;src:url(assets/juegos/Andika-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:ComicNeue;src:url(assets/ComicNeue-Regular.ttf)}
+
+:root{
+  --ink:#2b221d;
+  --paper:#fef1d6;
+  --pink:#e8457f;
+  --mark-yellow:#f9d35d;
+  --mark-pink:#f6b8c4;
+  --font:Andika,"Comic Sans MS",ComicNeue,cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#cfe3a8;color:var(--ink);font-family:var(--font)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #65428b;outline-offset:4px;border-radius:6px}
+
+.juegos{container-type:inline-size}
+.picnic{
+  --u:calc(100cqw / 1187);
+  position:relative;
+  width:100%;
+  aspect-ratio:1187/1326;
+  overflow:clip
+}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* Navegación en papel rasgado */
+.header{
+  position:absolute;
+  left:calc(368 * var(--u));
+  top:0;
+  width:calc(782 * var(--u));
+  height:calc(84 * var(--u));
+  z-index:3
+}
+.nav-paper{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.menu-button{display:none}
+.navigation{
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  height:100%;
+  padding:calc(10 * var(--u)) 0 0 calc(53 * var(--u));
+  gap:calc(16 * var(--u))
+}
+.nav-item{
+  display:flex;
+  align-items:flex-start;
+  gap:calc(3 * var(--u));
+  white-space:nowrap;
+  font-size:calc(21.3 * var(--u));
+  line-height:1;
+  color:var(--ink)
+}
+.nav-item img{height:calc(40 * var(--u));width:auto;display:block}
+.nav-item span{position:relative;padding-top:calc(10 * var(--u))}
+.nav-item.selected span:after{
+  content:'';
+  position:absolute;
+  left:4%;right:4%;
+  bottom:calc(-11 * var(--u));
+  height:calc(4 * var(--u));
+  border-radius:99px;
+  background:var(--pink)
+}
+.nav-item:hover span{color:#000}
+
+/* Bocadillos de papel */
+.bubble{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center}
+.bubble-paper{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.bubble p{margin:0;font-weight:400;color:var(--ink);position:relative;-webkit-text-stroke:.35px currentColor}
+.line{display:block}
+mark{color:inherit;background:none;position:relative;isolation:isolate;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark:before{content:'';position:absolute;z-index:-1;inset:.3em -.18em -.06em;border-radius:.5em .7em .55em .45em / .45em .55em .5em .6em;filter:blur(.6px)}
+.mark-yellow:before{background:var(--mark-yellow);opacity:.88}
+.mark-pink:before{background:linear-gradient(90deg,#f19bb0,#f6b8c4 55%,rgba(246,184,196,.25));opacity:.75;inset:.28em -.6em .02em -.5em;transform:rotate(-1.2deg)}
+.mark-pink.soft:before{opacity:.38;inset:.3em -.3em .05em}
+
+.bubble-invite{
+  left:calc(129 * var(--u));
+  top:calc(269 * var(--u));
+  width:calc(534 * var(--u));
+  height:calc(181 * var(--u))
+}
+.bubble-invite .invite-text{
+  font-size:calc(34 * var(--u));
+  line-height:1.24;
+  transform:rotate(-2.6deg);
+  margin:calc(14 * var(--u)) 0 0 calc(10 * var(--u));
+  text-align:left
+}
+.bubble-invite .line:nth-child(2){padding-left:calc(27 * var(--u))}
+/* Botón rosa «La casita de las emociones»: lleva directamente al juego. */
+.bubble-invite:has(.casita-btn){top:calc(252 * var(--u));height:calc(222 * var(--u))}
+.bubble-invite .casita-line{padding-left:calc(14 * var(--u));margin-top:calc(8 * var(--u));white-space:nowrap}
+.casita-btn{
+  display:inline-block;white-space:nowrap;font-size:.9em;font-weight:700;padding:.12em .7em .18em;margin-right:.1em;
+  background:#f8b4c1;border-radius:.6em .8em .55em .75em;
+  box-shadow:0 calc(4 * var(--u)) 0 #d98a9c,0 calc(8 * var(--u)) calc(14 * var(--u)) calc(-5 * var(--u)) rgba(80,50,30,.35);
+  transition:background-color .2s,translate .15s
+}
+.casita-btn:hover{background:#f69bb0;translate:0 -1px}
+.casita-btn:active{translate:0 2px;box-shadow:0 1px 0 #d98a9c}
+.bubble-invite .big{font-size:1.24em;line-height:1.1;padding-left:calc(92 * var(--u))}
+
+/* Monstruo de colores donde antes estaba el texto «Jugad, descubrid…» */
+.monstruo{
+  position:absolute;z-index:2;
+  left:calc(951 * var(--u));
+  top:calc(834 * var(--u));
+  width:calc(126 * var(--u));
+  height:auto;
+  transform-origin:50% 100%;
+  animation:monstruo-saluda 4s ease-in-out infinite;
+  filter:drop-shadow(0 calc(4 * var(--u)) calc(5 * var(--u)) rgba(60,50,20,.25))
+}
+@keyframes monstruo-saluda{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg) translateY(calc(-3 * var(--u)))}75%{transform:rotate(2deg)}}
+
+/* Bocadillo del niño sentado en el mantel: aparece al abrir la página y se cierra con «Entendido». */
+.pista{
+  position:absolute;z-index:4;
+  left:calc(418 * var(--u));top:calc(1040 * var(--u));
+  width:calc(262 * var(--u));aspect-ratio:560/468;
+  background:url(assets/juegos/bocadillo.webp) center/100% 100% no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(9 * var(--u));
+  padding:calc(60 * var(--u)) calc(20 * var(--u)) calc(12 * var(--u));
+  text-align:center;filter:drop-shadow(0 calc(3 * var(--u)) calc(5 * var(--u)) rgba(60,50,20,.28));
+  transform-origin:12% 0;animation:pista-in .6s cubic-bezier(.34,1.56,.64,1) .5s both
+}
+.pista p{margin:0;font-size:max(11px, calc(17.5 * var(--u)));line-height:1.3;-webkit-text-stroke:.3px currentColor}
+.pista strong{font-weight:700;color:#b2476a}
+.pista-ok{
+  font-size:max(13px, calc(16 * var(--u)));font-weight:700;padding:.3em 1.1em .35em;min-height:30px;
+  background:#f8b4c1;border-radius:.7em .9em .65em .85em;
+  box-shadow:0 3px 0 #d98a9c,0 6px 12px -4px rgba(80,50,30,.35);transition:background-color .2s
+}
+.pista-ok:hover{background:#f69bb0}
+.pista-ok:active{translate:0 2px;box-shadow:0 1px 0 #d98a9c}
+.pista.cerrando{animation:pista-out .3s ease forwards}
+.pista[hidden]{display:none}
+@keyframes pista-in{0%{opacity:0;transform:scale(.2) rotate(-8deg)}60%{opacity:1;transform:scale(1.08) rotate(2deg)}80%{transform:scale(.96)}100%{opacity:1;transform:none}}
+@keyframes pista-out{to{opacity:0;transform:scale(.3) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){.pista,.pista.cerrando{animation:none}}
+
+/* Adaptación inferida: no hay referencia móvil. */
+@media (max-width:720px){
+  .header{left:calc(150 * var(--u));width:calc(1037 * var(--u));height:auto;min-height:56px;display:flex;flex-direction:column;align-items:flex-end;padding:8px 14px 14px}
+  .menu-button{display:flex;gap:6px;align-items:center;background:#f8b4c1;padding:8px 14px;border-radius:8px;font-size:18px;position:relative}
+  .nav-paper{height:64px}
+  .navigation{display:none;flex-direction:column;align-items:stretch;height:auto;padding:10px 8px;gap:2px;width:100%;margin-top:10px;background:var(--paper);border-radius:14px;box-shadow:0 6px 16px rgba(80,60,30,.22)}
+  .navigation.open{display:flex}
+  .nav-item{font-size:18px;gap:8px;align-items:center;padding:6px 8px}
+  .nav-item img{height:28px}
+  .nav-item span{padding-top:0}
+  .nav-item.selected span:after{bottom:-5px;height:3px}
+
+  .bubble-invite{left:13%;top:calc(225 * var(--u));width:auto;max-width:70%;height:auto;padding:14px 22px 16px}
+  .bubble-invite .invite-text{font-size:15px;line-height:1.45;margin:0;transform:rotate(-1.6deg)}
+  .bubble-invite .line,.bubble-invite .line:nth-child(2),.bubble-invite .big,.bubble-invite .casita-line{padding-left:0}
+  .casita-btn{margin-top:4px}
+  .bubble-invite:has(.casita-btn){height:auto}
+  .pista{left:calc(370 * var(--u));top:auto;bottom:calc(4 * var(--u));width:178px;padding:40px 10px 8px;gap:5px}
+  .pista p{font-size:11px;line-height:1.25}
+  .pista-ok{font-size:12px;min-height:26px;padding:.2em .9em .25em}
+}
+
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ===== Interacciones ===== */
+/* Corazón: late al pasar el ratón; al pulsarlo aparece el bocadillo. */
+.heart-btn{
+  position:absolute;z-index:4;
+  left:calc(83 * var(--u));top:calc(370 * var(--u));
+  width:calc(69 * var(--u));aspect-ratio:69/67;
+  display:grid;place-items:center;border-radius:50%
+}
+.heart-btn img{width:100%;height:auto;display:block;transition:filter .3s;transform-origin:50% 60%}
+.heart-btn:hover img,.heart-btn:focus-visible img{animation:heartbeat 1s ease-in-out infinite;filter:drop-shadow(0 0 calc(8 * var(--u)) rgba(246,120,160,.75))}
+.heart-btn[aria-expanded="false"] img{animation:heart-call 2.6s ease-in-out 1.2s infinite}
+.heart-btn[aria-expanded="false"]:hover img{animation:heartbeat 1s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.22) rotate(-6deg)}30%{transform:scale(.96)}45%{transform:scale(1.14) rotate(4deg)}60%{transform:scale(1)}}
+@keyframes heart-call{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.1)}90%{transform:scale(.97)}}
+
+.bubble-invite{transform-origin:6% 70%;transition:opacity .35s ease,transform .45s cubic-bezier(.34,1.56,.64,1),visibility 0s}
+.bubble-invite[data-open="false"]{opacity:0;visibility:hidden;transform:scale(.25) rotate(-6deg);transition:opacity .25s ease,transform .3s ease,visibility 0s .3s}
+
+/* Niños que corren en círculo: posición calculada en juegos.js. */
+.kids{position:absolute;inset:0;pointer-events:none;z-index:1}
+.kid{position:absolute;left:0;top:0;height:auto;transform-origin:50% 100%;will-change:transform}
+.kid-girl{width:calc(105 * var(--u));left:calc(89 * var(--u));top:calc(546 * var(--u))}
+.kid-boy{width:calc(110 * var(--u));left:calc(397 * var(--u));top:calc(539 * var(--u))}
+
+/* Corazón de la puerta y botón Entrar */
+.door{position:absolute;z-index:3;left:calc(947 * var(--u));top:calc(538 * var(--u));width:calc(46 * var(--u))}
+.door-heart{display:block;width:100%;aspect-ratio:46/43;border-radius:50%}
+.door-heart img{width:100%;height:auto;display:block;transform-origin:50% 55%;transition:filter .3s}
+.door-heart:hover img,.door-heart:focus-visible img,.door-heart[aria-expanded="true"] img{animation:heartbeat 1s ease-in-out infinite;filter:drop-shadow(0 0 calc(10 * var(--u)) rgba(255,255,255,.95)) drop-shadow(0 0 calc(6 * var(--u)) rgba(246,120,160,.8))}
+.door-heart[aria-expanded="false"] img{animation:heart-call 3s ease-in-out 2s infinite}
+.door-heart[aria-expanded="false"]:hover img{animation:heartbeat 1s ease-in-out infinite}
+.enter-btn{
+  position:absolute;left:50%;top:calc(100% + 12 * var(--u));
+  transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:.35em;white-space:nowrap;
+  min-height:44px;padding:.35em 1.1em .45em;
+  font-size:max(16px,calc(24 * var(--u)));color:var(--ink);
+  background:#f8b4c1 url(assets/paper.webp);background-blend-mode:multiply;
+  border-radius:.9em .7em 1em .75em;
+  box-shadow:0 3px 0 #d98a9c,0 8px 16px rgba(80,50,30,.25);
+  animation:pop-in .4s cubic-bezier(.34,1.56,.64,1)
+}
+.enter-btn[hidden]{display:none}
+.enter-btn:hover{background-color:#f69bb0}
+.enter-btn:active{transform:translateX(-50%) translateY(2px);box-shadow:0 1px 0 #d98a9c,0 4px 10px rgba(80,50,30,.25)}
+@keyframes pop-in{from{opacity:0;transform:translateX(-50%) scale(.4)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+
+@media (max-width:720px){
+  .heart-btn{width:max(calc(69 * var(--u)),40px)}
+  .door{width:max(calc(46 * var(--u)),34px);margin-left:calc((46 * var(--u) - max(calc(46 * var(--u)),34px)) / 2)}
+  .enter-btn{left:auto;right:-10px;transform:none;animation:none}
+  .enter-btn:active{transform:translateY(2px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .heart-btn img,.door-heart img,.enter-btn{animation:none!important}
+  .bubble-invite{transition:none}
+  .monstruo{animation:none}
+}
+
+/* Corazoncitos que salen de los corazones */
+.mini-heart{position:absolute;z-index:5;height:auto;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 1px 1px rgba(150,40,70,.25))}

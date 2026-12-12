@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="Juegos de La casita de las emociones: jugad, descubrid y aprended juntos en familia.">
+ <title>Juegos · La casita de las emociones</title>
+ <meta name="claude:search" content="Página Juegos de un sitio infantil sobre emociones: una ilustración en acuarela de una familia de picnic en un prado con una casita rosa y dos niños que corren en círculo. Al pulsar el corazón aparece un bocadillo de bienvenida y al pulsar el corazón de la puerta aparece un botón Entrar al juego.">
+ <link rel="preload" href="assets/juegos/Andika-Regular.ttf" as="font" type="font/ttf" crossorigin>
+ <link rel="icon" href="assets/juegos/icon-juegos.webp" type="image/webp">
+ <link rel="stylesheet" href="juegos.css">
+</head>
+<body>
+ <div class="juegos">
+  <div class="picnic">
+   <img class="scene" src="assets/juegos/picnic-scene.webp" alt="Ilustración en acuarela: una familia merienda sobre un mantel de cuadros en un prado con flores, mientras unos niños corren, dos mujeres charlan junto a un banco y al fondo hay una casita rosa." width="1187" height="1326" fetchpriority="high">
+
+   <header class="header">
+    <img class="nav-paper" src="assets/juegos/nav-paper.webp" alt="" width="782" height="84">
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menú <span aria-hidden="true">☰</span></button>
+    <nav class="navigation" id="navigation" aria-label="Navegación principal">
+     <a class="nav-item" href="index.html"><img src="assets/juegos/icon-inicio.webp" alt="" width="41" height="40"><span>Inicio</span></a>
+     <a class="nav-item" href="explorar.html"><img src="assets/juegos/icon-explorar.webp" alt="" width="43" height="40"><span>Explorar</span></a>
+     <a class="nav-item selected" href="juegos.html" aria-current="page"><img src="assets/juegos/icon-juegos.webp" alt="" width="52" height="38"><span>Juegos</span></a>
+     <a class="nav-item" href="familias.html"><img src="assets/juegos/icon-familias.webp" alt="" width="43" height="40"><span>Familias</span></a>
+     <a class="nav-item" href="recursos.html"><img src="assets/juegos/icon-recursos.webp" alt="" width="42" height="39"><span>Recursos</span></a>
+    </nav>
+   </header>
+
+   <main>
+    <h1 class="sr-only">Juegos</h1>
+    <div class="kids" aria-hidden="true">
+     <img class="kid kid-girl" src="assets/juegos/kid-girl.webp" alt="" width="105" height="126">
+     <img class="kid kid-boy" src="assets/juegos/kid-boy.webp" alt="" width="110" height="112">
+    </div>
+
+    <div class="bubble bubble-invite" id="invite" data-open="false">
+     <img class="bubble-paper" src="assets/juegos/bubble-invite.webp" alt="" width="534" height="181">
+     <p class="invite-text"><span class="line">¡En familia, venid a explorar</span> <span class="line">nuestra</span> <span class="line casita-line"><a class="casita-btn" href="casita/index.html">La casita de las emociones</a>!</span></p>
+    </div>
+    <button class="heart-btn" type="button" aria-expanded="false" aria-controls="invite" aria-label="Mostrar mensaje de bienvenida">
+     <img src="assets/juegos/heart.webp" alt="" width="69" height="67">
+    </button>
+
+    <img class="monstruo" src="assets/juegos/monstruo-colores.webp" alt="El monstruo de colores sonríe con un corazón rosa en la mano." width="230" height="252">
+
+    <div class="pista" id="pista" role="status">
+     <p>¡Haz clic en el <strong>corazón</strong> para encontrar la pista que abre el mundo de los juegos!</p>
+     <button class="pista-ok" type="button">Entendido</button>
+    </div>
+
+    <div class="door">
+     <button class="door-heart" type="button" aria-expanded="false" aria-controls="enter" aria-label="Llamar a la puerta de La casita de las emociones">
+      <img src="assets/juegos/door-heart.webp" alt="" width="46" height="43">
+     </button>
+     <a class="enter-btn" id="enter" href="casita/index.html" hidden>Entrar <span aria-hidden="true">→</span></a>
+    </div>
+   </main>
+  </div>
+ </div>
+ <script src="menu.js"></script>
+ <script src="juegos.js"></script>
+</body>
+</html>
